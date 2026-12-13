@@ -1,8 +1,9 @@
-# career-expert-system
+# Kennely
 
 Monorepo scaffolded with `/makeprj`.
 
 ## Architecture
+
 - **`apps/frontend`**: React + Vite + TypeScript
 - **`apps/backend`**: Node.js + TypeScript (MVC Architecture: Routes, Controllers, Services, Models)
 - **`packages/shared`**: Shared DTOs, schemas, and utility types
@@ -10,11 +11,13 @@ Monorepo scaffolded with `/makeprj`.
 ## Getting Started
 
 ### 1. Install Dependencies
+
 ```bash
 bun install
 ```
 
 ### 2. Start Development Servers
+
 ```bash
 # Starts both frontend and backend
 bun run dev
@@ -25,6 +28,7 @@ bun run dev
 - Backend Health: [http://localhost:5000/health](http://localhost:5000/health)
 
 ### 3. Build & Typecheck
+
 ```bash
 bun run typecheck
 bun run build
