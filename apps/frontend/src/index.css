@@ -4,14 +4,87 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  /* Core Surfaces */
+  --color-canvas: #141918; /* Midnight Canopy (main background) */
+  --color-surface: #1c2321; /* Dark Observatory (cards & inputs) */
+  --color-surface-alt: #242d2a; /* Obsidian Slate (secondary panels) */
+  --color-badge-dark: #0b0e0d; /* Abyssal Black (dark badges & footer bar) */
+  --color-sprite-bg: #faf3e3; /* Warm Cream Paper (Kennely sprite backdrop) */
+
+  /* Text & Neobrutalist Borders */
+  --color-ink: #f2ece0; /* Parchment Ivory (primary text & 2px borders) */
+  --color-muted: #a8b3af; /* Muted Ash (secondary copy) */
+  --color-ink-on-gold: #141918; /* Dark ink on Owl Gold buttons/options */
+
+  /* Accents & Status */
+  --color-gold: #e0a82e; /* Owl Gold (primary CTA & active state) */
+  --color-gold-radar: #e0a82e55; /* Translucent Owl Gold (radar fill) */
+  --color-sage-surface: #26534a; /* Deep Sage Teal (quote card, pills, floor bar) */
+  --color-sage-text: #5ec2af; /* Moonlit Sage (labels, metrics, [OK] logs) */
+  --color-alert: #ff6b57; /* Terracotta (active [..] log / alert) */
+
+  /* Typography */
+  --font-sans: "Departure Mono", monospace;
+  --font-pixel: "Departure Mono", monospace;
+  --font-silk: "Departure Mono", monospace;
+  --font-mono: "Departure Mono", monospace;
+
+  /* shadcn/ui Semantic Tokens mapped to Kennely Palette */
+  --radius: 0.1875rem;
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-surface-alt);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-gold);
+  --primary-foreground: var(--color-ink-on-gold);
+  --secondary: var(--color-surface-alt);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-surface-alt);
+  --muted-foreground: var(--color-muted);
+  --accent: var(--color-sage-surface);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-alert);
+  --border: var(--color-ink);
+  --input: var(--color-surface);
+  --ring: var(--color-gold);
+
+  /* Hover Card Defaults */
+  --hc-bg: var(--color-surface);
+  --hc-border: var(--color-ink);
+  --hc-primary: var(--color-gold);
+  --hc-radius: 3px;
+  --hc-shadow-offset: 6px;
+}
+
 @theme inline {
+  /* Kennely Palette & Typography */
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-surface-alt: var(--color-surface-alt);
+  --color-badge-dark: var(--color-badge-dark);
+  --color-sprite-bg: var(--color-sprite-bg);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-ink-on-gold: var(--color-ink-on-gold);
+  --color-gold: var(--color-gold);
+  --color-gold-radar: var(--color-gold-radar);
+  --color-sage-surface: var(--color-sage-surface);
+  --color-sage-text: var(--color-sage-text);
+  --color-alert: var(--color-alert);
+
+  --font-sans: var(--font-sans);
+  --font-pixel: var(--font-pixel);
+  --font-silk: var(--font-silk);
+  --font-mono: var(--font-mono);
+
+  /* shadcn/ui Theme Tokens */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -22,7 +95,6 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
@@ -30,88 +102,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-}
-
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
@@ -119,6 +109,107 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-mono;
+  }
+}
+
+/* ==========================================================================
+   Reusable Hover Card (applied by default to UI cards, buttons, and inputs)
+   Add class="hover-card" to any card, button, link, or form container.
+   Customize colors or offset by overriding the --hc-* variables.
+   ========================================================================== */
+
+@layer components {
+  .hover-card,
+  [data-slot="card"],
+  [data-slot="button"]:not([data-variant="ghost"]):not([data-variant="link"]),
+  [data-slot="input"] {
+    background: var(--hc-bg);
+    border: 1px solid var(--hc-border);
+    border-radius: var(--hc-radius);
+    box-shadow: none;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  /* Keyboard focus (works on focusable elements and containers with inputs/links) */
+  .hover-card:focus-visible,
+  .hover-card:focus-within,
+  [data-slot="card"]:focus-visible,
+  [data-slot="card"]:focus-within,
+  [data-slot="button"]:not([data-variant="ghost"]):not(
+      [data-variant="link"]
+    ):focus-visible,
+  [data-slot="input"]:focus-visible {
+    border-color: var(--hc-primary);
+    box-shadow: var(--hc-shadow-offset) var(--hc-shadow-offset) 0
+      var(--hc-primary);
+    transform: translate(
+      calc(var(--hc-shadow-offset) * -0.4),
+      calc(var(--hc-shadow-offset) * -0.4)
+    );
+  }
+
+  /* Mouse / pointer hover (ignored on touch-only devices so state does not stick) */
+  @media (hover: hover) {
+    .hover-card:hover,
+    [data-slot="card"]:hover,
+    [data-slot="button"]:not([data-variant="ghost"]):not(
+        [data-variant="link"]
+      ):hover,
+    [data-slot="input"]:hover {
+      border-color: var(--hc-primary);
+      box-shadow: var(--hc-shadow-offset) var(--hc-shadow-offset) 0
+        var(--hc-primary);
+      transform: translate(
+        calc(var(--hc-shadow-offset) * -0.4),
+        calc(var(--hc-shadow-offset) * -0.4)
+      );
+    }
+  }
+
+  /* Optional press feedback when clicked or tapped */
+  .hover-card:active,
+  [data-slot="card"]:active,
+  [data-slot="button"]:not([data-variant="ghost"]):not(
+      [data-variant="link"]
+    ):active,
+  [data-slot="input"]:active {
+    box-shadow: 2px 2px 0 var(--hc-primary);
+    transform: translate(0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hover-card,
+    [data-slot="card"],
+    [data-slot="button"]:not([data-variant="ghost"]):not([data-variant="link"]),
+    [data-slot="input"] {
+      transition: none;
+    }
+
+    .hover-card:hover,
+    .hover-card:focus-visible,
+    .hover-card:focus-within,
+    .hover-card:active,
+    [data-slot="card"]:hover,
+    [data-slot="card"]:focus-visible,
+    [data-slot="card"]:focus-within,
+    [data-slot="card"]:active,
+    [data-slot="button"]:not([data-variant="ghost"]):not(
+        [data-variant="link"]
+      ):hover,
+    [data-slot="button"]:not([data-variant="ghost"]):not(
+        [data-variant="link"]
+      ):focus-visible,
+    [data-slot="button"]:not([data-variant="ghost"]):not(
+        [data-variant="link"]
+      ):active,
+    [data-slot="input"]:hover,
+    [data-slot="input"]:focus-visible,
+    [data-slot="input"]:active {
+      transform: none;
+    }
   }
 }
