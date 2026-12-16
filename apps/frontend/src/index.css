@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -25,10 +25,10 @@
   --color-alert: #ff6b57; /* Terracotta (active [..] log / alert) */
 
   /* Typography */
-  --font-sans: "Departure Mono", monospace;
-  --font-pixel: "Departure Mono", monospace;
-  --font-silk: "Departure Mono", monospace;
-  --font-mono: "Departure Mono", monospace;
+  --font-sans: 'Departure Mono', monospace;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-silk: 'Departure Mono', monospace;
+  --font-mono: 'Departure Mono', monospace;
 
   /* shadcn/ui Semantic Tokens mapped to Kennely Palette */
   --radius: 0.1875rem;
@@ -54,9 +54,9 @@
   /* Hover Card Defaults */
   --hc-bg: var(--color-surface);
   --hc-border: var(--color-ink);
-  --hc-primary: var(--color-gold);
-  --hc-radius: 3px;
-  --hc-shadow-offset: 6px;
+  --hc-primary: var(--color-badge-dark);
+  --hc-radius: 0;
+  --hc-shadow-offset: 4px;
 }
 
 @theme inline {
@@ -111,6 +111,11 @@
   body {
     @apply bg-background text-foreground font-mono;
   }
+  h1,
+  h2,
+  h3 {
+    @apply font-pixel;
+  }
 }
 
 /* ==========================================================================
@@ -121,11 +126,11 @@
 
 @layer components {
   .hover-card,
-  [data-slot="card"],
-  [data-slot="button"]:not([data-variant="ghost"]):not([data-variant="link"]),
-  [data-slot="input"] {
+  [data-slot='card'],
+  [data-slot='button']:not([data-variant='ghost']):not([data-variant='link']),
+  [data-slot='input'] {
     background: var(--hc-bg);
-    border: 1px solid var(--hc-border);
+    border: 4px solid var(--hc-border);
     border-radius: var(--hc-radius);
     box-shadow: none;
     transition:
@@ -137,12 +142,12 @@
   /* Keyboard focus (works on focusable elements and containers with inputs/links) */
   .hover-card:focus-visible,
   .hover-card:focus-within,
-  [data-slot="card"]:focus-visible,
-  [data-slot="card"]:focus-within,
-  [data-slot="button"]:not([data-variant="ghost"]):not(
-      [data-variant="link"]
+  [data-slot='card']:focus-visible,
+  [data-slot='card']:focus-within,
+  [data-slot='button']:not([data-variant='ghost']):not(
+      [data-variant='link']
     ):focus-visible,
-  [data-slot="input"]:focus-visible {
+  [data-slot='input']:focus-visible {
     border-color: var(--hc-primary);
     box-shadow: var(--hc-shadow-offset) var(--hc-shadow-offset) 0
       var(--hc-primary);
@@ -155,11 +160,11 @@
   /* Mouse / pointer hover (ignored on touch-only devices so state does not stick) */
   @media (hover: hover) {
     .hover-card:hover,
-    [data-slot="card"]:hover,
-    [data-slot="button"]:not([data-variant="ghost"]):not(
-        [data-variant="link"]
+    [data-slot='card']:hover,
+    [data-slot='button']:not([data-variant='ghost']):not(
+        [data-variant='link']
       ):hover,
-    [data-slot="input"]:hover {
+    [data-slot='input']:hover {
       border-color: var(--hc-primary);
       box-shadow: var(--hc-shadow-offset) var(--hc-shadow-offset) 0
         var(--hc-primary);
@@ -172,20 +177,20 @@
 
   /* Optional press feedback when clicked or tapped */
   .hover-card:active,
-  [data-slot="card"]:active,
-  [data-slot="button"]:not([data-variant="ghost"]):not(
-      [data-variant="link"]
+  [data-slot='card']:active,
+  [data-slot='button']:not([data-variant='ghost']):not(
+      [data-variant='link']
     ):active,
-  [data-slot="input"]:active {
+  [data-slot='input']:active {
     box-shadow: 2px 2px 0 var(--hc-primary);
     transform: translate(0, 0);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .hover-card,
-    [data-slot="card"],
-    [data-slot="button"]:not([data-variant="ghost"]):not([data-variant="link"]),
-    [data-slot="input"] {
+    [data-slot='card'],
+    [data-slot='button']:not([data-variant='ghost']):not([data-variant='link']),
+    [data-slot='input'] {
       transition: none;
     }
 
@@ -193,22 +198,22 @@
     .hover-card:focus-visible,
     .hover-card:focus-within,
     .hover-card:active,
-    [data-slot="card"]:hover,
-    [data-slot="card"]:focus-visible,
-    [data-slot="card"]:focus-within,
-    [data-slot="card"]:active,
-    [data-slot="button"]:not([data-variant="ghost"]):not(
-        [data-variant="link"]
+    [data-slot='card']:hover,
+    [data-slot='card']:focus-visible,
+    [data-slot='card']:focus-within,
+    [data-slot='card']:active,
+    [data-slot='button']:not([data-variant='ghost']):not(
+        [data-variant='link']
       ):hover,
-    [data-slot="button"]:not([data-variant="ghost"]):not(
-        [data-variant="link"]
+    [data-slot='button']:not([data-variant='ghost']):not(
+        [data-variant='link']
       ):focus-visible,
-    [data-slot="button"]:not([data-variant="ghost"]):not(
-        [data-variant="link"]
+    [data-slot='button']:not([data-variant='ghost']):not(
+        [data-variant='link']
       ):active,
-    [data-slot="input"]:hover,
-    [data-slot="input"]:focus-visible,
-    [data-slot="input"]:active {
+    [data-slot='input']:hover,
+    [data-slot='input']:focus-visible,
+    [data-slot='input']:active {
       transform: none;
     }
   }

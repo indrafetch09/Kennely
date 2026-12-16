@@ -1,64 +1,32 @@
-import { useEffect, useState } from 'react';
-import type { UserDTO } from '@career-expert-system/shared';
-import { Badge } from '@/components/ui/badge';
+import kennelyIdleGif from "../assets/kennely's/Chibi Owl Cloak Idle Animation-1.gif";
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-
-type BackendStatus = 'checking' | 'online' | 'offline';
+import { CardTitle } from '@/components/ui/card';
 
 export default function App() {
-  const [users, setUsers] = useState<UserDTO[]>([]);
-  const [status, setStatus] = useState<BackendStatus>('checking');
-
-  const loadData = () => {
-    setStatus('checking');
-    fetch('/health')
-      .then((res) => res.json())
-      .then(() => setStatus('online'))
-      .catch(() => setStatus('offline'));
-
-    fetch('/api/users')
-      .then((res) => res.json())
-      .then((resData) => {
-        if (resData.success) setUsers(resData.data);
-      })
-      .catch(console.error);
-  };
-
-  useEffect(loadData, []);
-
   return (
-    <main className="min-h-screen bg-background text-foreground flex items-center justify-center p-6">
-      <Card className="w-full max-w-xl">
-        <CardHeader>
-          <div className="flex items-center justify-between gap-4">
-            <CardTitle className="text-2xl">career-expert-system</CardTitle>
-            <Badge variant={status === 'offline' ? 'destructive' : 'secondary'}>
-              {status}
-            </Badge>
-          </div>
-          <CardDescription>Backend status and user list</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <ul className="space-y-2">
-            {users.map((u) => (
-              <li key={u.id} className="rounded-md border px-4 py-3 text-sm">
-                <span className="font-medium">{u.name}</span>{' '}
-                <span className="text-muted-foreground">{u.email}</span>
-              </li>
-            ))}
-          </ul>
-          <Button variant="outline" onClick={loadData}>
-            Refresh
+    <main className="flex min-h-screen bg-background text-foreground items-center justify-center p-6">
+      <div className="flex flex-col items-center justify-center text-center gap-8">
+        <div className="border-4 border-ink p-4">
+          <img
+            src={kennelyIdleGif}
+            alt="Kennely the Forest Mage Owl idle animation"
+            className="size-58 object-contain [image-rendering:pixelated]"
+          />
+          <span className="font-bold">This is Kennely</span>
+        </div>
+        <CardTitle className="font-pixel font-extrabold text-6xl px-10 pt-5">
+          What Career Fits Kennely?
+        </CardTitle>
+        <div className="flex flex-col items-center gap-8 w-full max-w-2xl">
+          <span className="text-xl pt-2 pb-3">
+            At his years to be prodigy forest sage, Ken is bored for guarding a
+            forest. Pick his lifelong career.
+          </span>
+          <Button className="w-full h-20 cursor-pointer" variant="default">
+            <span className="text-3xl font-pixel">Start the Quest</span>
           </Button>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </main>
   );
 }
