@@ -1,6 +1,6 @@
 import { UserModel } from "../models/user.model";
 import { ApiError } from "../utils/ApiError";
-import { UserDTO } from "@career-expert-system/shared";
+import { UserDTO } from "@kennely-quest/shared";
 
 export class UserService {
   static async getAllUsers(): Promise<UserDTO[]> {

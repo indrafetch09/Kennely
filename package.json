@@ -1,5 +1,5 @@
 {
-  "name": "career-expert-system",
+  "name": "kennely-quest",
   "private": true,
   "workspaces": [
     "apps/*",

@@ -1,4 +1,4 @@
-import { UserDTO } from "@career-expert-system/shared";
+import { UserDTO } from "@kennely-quest/shared";
 
 export class UserModel {
   private static users: UserDTO[] = [

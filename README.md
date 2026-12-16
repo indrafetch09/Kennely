@@ -12,9 +12,9 @@
 
 ## Why Kennely?
 
-Kennely (`career-expert-system`) provides a clean, type-safe monorepo foundation that keeps your frontend, backend, and shared data contracts synchronized in one workspace.
+Kennely (`kennely-quest`) provides a clean, type-safe monorepo foundation that keeps your frontend, backend, and shared data contracts synchronized in one workspace.
 
-- **Shared Type Contracts:** Frontend and backend consume `UserDTO` and `ApiResponse` directly from `@career-expert-system/shared`.
+- **Shared Type Contracts:** Frontend and backend consume `UserDTO` and `ApiResponse` directly from `@kennely-quest/shared`.
 - **Single-Command Workflow:** Run, build, and typecheck all workspaces together using Bun.
 - **Layered Backend API:** Express server organized into routes, controllers, services, and models with centralized error handling (`ApiError` and `catchAsync`).
 - **Modern UI Stack:** React 18, Vite, Tailwind CSS v4, and shadcn/ui components pre-configured with dev proxying to the API.
