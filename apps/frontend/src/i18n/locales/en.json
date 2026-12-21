@@ -19,6 +19,20 @@
     "finish": "See Result",
     "selectHint": "Pick an option A–E to continue"
   },
+  "inference": {
+    "eyebrow": ">> OWLYAN PRODIGY ENGINE <<",
+    "engineLabel": "INFERENCE ENGINE",
+    "headline": "MATCHING KEN'S LIFELONG CRAFT...",
+    "spriteAlt": "Kennely running the career inference engine",
+    "progressLabel": "Inference engine progress",
+    "logs": {
+      "horizon": "Owlyan lifespan horizon: 500+ YRS",
+      "scoring": "Prodigy Sage IQ vs Routine: 97 / {{answered}}",
+      "matching": "Matched {{forms}} Owlyan career forms",
+      "rendering": "Rendering Kennely career card..."
+    },
+    "footerNote": "Processed locally in browser. Zero account required."
+  },
   "result": {
     "readyBadge": "RESULT READY!",
     "retake": "Retake",

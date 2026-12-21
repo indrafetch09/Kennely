@@ -19,6 +19,20 @@
     "finish": "Lihat Hasil",
     "selectHint": "Pilih opsi A–E untuk melanjutkan"
   },
+  "inference": {
+    "eyebrow": ">> MESIN PAKAR OWLYAN <<",
+    "engineLabel": "MESIN INFERENSI",
+    "headline": "MENCOCOKKAN KARIER SEUMUR HIDUP KEN...",
+    "spriteAlt": "Kennely sedang menjalankan mesin inferensi karier",
+    "progressLabel": "Progres mesin inferensi",
+    "logs": {
+      "horizon": "Rentang usia Owlyan: 500+ THN",
+      "scoring": "IQ Bijak Muda vs Rutinitas: 97 / {{answered}}",
+      "matching": "Mencocokkan {{forms}} form karier Owlyan",
+      "rendering": "Menyiapkan kartu karier Kennely..."
+    },
+    "footerNote": "Diproses langsung di browser. Tanpa perlu akun."
+  },
   "result": {
     "readyBadge": "HASIL SIAP!",
     "retake": "Ulangi",

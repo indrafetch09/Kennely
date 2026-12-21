@@ -2,11 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { ArrowRight } from 'lucide-react';
-import {
-  PLACEHOLDER_QUESTIONS,
-  evaluateQuest,
-  type OptionId,
-} from '@kennely-quest/shared';
+import { PLACEHOLDER_QUESTIONS, type OptionId } from '@kennely-quest/shared';
 import kennelyIdleGif from '../../assets/char/kennely-animated.gif';
 import { QuestProgressBar } from '@/components/QuestProgressBar';
 import { Button } from '@/components/ui/button';
@@ -39,8 +35,7 @@ export default function QuestPage() {
   }, []);
 
   const finishQuest = (nextAnswers: Record<string, OptionId>) => {
-    const result = evaluateQuest(nextAnswers);
-    navigate('/result', { state: { result, isPreview: false } });
+    navigate('/inference', { state: { answers: nextAnswers } });
   };
 
   const handleBack = () => {

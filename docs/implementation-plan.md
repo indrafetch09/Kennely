@@ -26,7 +26,7 @@
 | ------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `01 - Start Screen`             | **Done**            | Implemented in `apps/frontend/src/pages/HomePage.tsx`.                                                                                            |
 | `02 - Question Flow`            | **Done**            | Implemented in `QuestPage.tsx` + `QuestProgressBar.tsx` (`Q 01 / 12`, progress bar, Back, `A–E` options).                                         |
-| `03 - Expert Inference`         | **In Scope (Next)** | Animated loading/processing transition screen (`/inference`) with live `%`, sequential `[OK]` / `[..]` logs, gold progress bar, and Ken GIF slot. |
+| `03 - Expert Inference`         | **Done**            | Implemented in `InferencePage.tsx` (`/inference`, live `%`, sequential `[OK]` / `[..]` logs, animated gold progress bar, Ken GIF slot, `?preview=1`). |
 | `04 / 04B–04E - Dynamic Result` | **Done**            | Implemented in `ResultPage.tsx` + `RadarChart.tsx` + `careers.ts` (`DEV`..`SAGE`, SVG radar, confidence %, reasoning, runner-ups, `?form=` mode). |
 | `05 - PNG Export`               | **Deferred**        | Future enhancement after result screen & rules are finalized.                                                                                     |
 
