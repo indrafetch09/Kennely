@@ -11,3 +11,6 @@ export interface UserDTO {
   email: string;
   createdAt: string;
 }
+
+export * from './quest';
+export * from './evaluator';

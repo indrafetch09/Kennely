@@ -1,0 +1,244 @@
+{
+  "home": {
+    "spriteAlt": "Animasi diam Kennely si Burung Hantu Penyihir Hutan",
+    "spriteCaption": "Ini Kennely",
+    "title": "Karier Apa yang Cocok untuk Kennely?",
+    "description": "Di usianya sebagai bijak hutan berbakat, Ken bosan hanya menjaga hutan. Pilih karier seumur hidupnya.",
+    "cta": "Mulai Misi"
+  },
+  "quest": {
+    "title": "Misi Kennely",
+    "placeholder": "Pertanyaan misi akan muncul di sini.",
+    "back": "Kembali",
+    "home": "Beranda",
+    "progressLabel": "Progres misi",
+    "stepCounter": "Q {{current}} / {{total}}",
+    "spriteAlt": "Kennely sedang memikirkan pilihan karier berikutnya",
+    "stubNotice": "Alur draf: memakai pertanyaan sementara dan evaluator stub sebelum aturan pakar final dibuat.",
+    "next": "Pertanyaan Berikutnya",
+    "finish": "Lihat Hasil",
+    "selectHint": "Pilih opsi A–E untuk melanjutkan"
+  },
+  "result": {
+    "readyBadge": "HASIL SIAP!",
+    "retake": "Ulangi",
+    "eyebrow": "Kamu adalah...",
+    "formBadge": "FORM #{{number}} dari {{total}} form",
+    "statsTitle": "ATRIBUT",
+    "whyTitle": "MENGAPA KARIER INI?",
+    "roleLabel": "PERAN KERJA",
+    "matchLabel": "SKOR COCOK",
+    "focusLabel": "FOKUS UTAMA",
+    "runnerUpsTitle": "FORM ALTERNATIF",
+    "previewBanner": "Mode pratinjau / stub — aturan sistem pakar asli belum dipasang.",
+    "switchPreviewLabel": "PRATINJAU FORM",
+    "missingTitle": "Belum Ada Hasil",
+    "missingDescription": "Selesaikan misi untuk mencocokkan Kennely dengan form karier.",
+    "startQuest": "Mulai Misi",
+    "matchSuffix": "{{value}}% cocok"
+  },
+  "axes": {
+    "axis1": "Logika",
+    "axis2": "Kreativitas",
+    "axis3": "Rasa Ingin Tahu",
+    "axis4": "Ketelitian",
+    "axis5": "Empati",
+    "axis6": "Keterampilan"
+  },
+  "questions": {
+    "q1": {
+      "category": "ASAL · DRAF 01",
+      "prompt": "Aku meninggalkan kanopi hutan yang tenang. Keterampilan mana yang paling seru untuk dicoba dulu?",
+      "options": {
+        "A": "Membangun mesin pintar dan sistem kode berbasis mantra",
+        "B": "Meracik ramuan dan menguji hipotesis di laboratorium tenang",
+        "C": "Melacak petunjuk dan memecahkan misteri di kota",
+        "D": "Melukis mural dan menggambar dunia dari imajinasi",
+        "E": "Memasak hidangan hangat yang menyatukan semua orang"
+      }
+    },
+    "q2": {
+      "category": "KEBIASAAN · DRAF 02",
+      "prompt": "Saat masalah sulit diselesaikan, apa insting pertamaku?",
+      "options": {
+        "A": "Memecahnya menjadi langkah kecil dan men-debug satu per satu",
+        "B": "Menjalankan eksperimen terkontrol untuk menemukan penyebabnya",
+        "C": "Mengumpulkan detail kecil yang terlewat oleh orang lain",
+        "D": "Mundur sejenak dan mencari sudut pandang baru yang segar",
+        "E": "Menyesuaikan bahan dan mencicipi rasanya sepanjang proses"
+      }
+    },
+    "q3": {
+      "category": "PERLENGKAPAN · DRAF 03",
+      "prompt": "Aku hanya boleh membawa satu barang di tas untuk perjalanan. Mana yang kupilih?",
+      "options": {
+        "A": "Keyboard mekanik berukir rune",
+        "B": "Mikroskop saku dan botol kaca",
+        "C": "Kaca pembesar kuningan dan buku catatan lapangan",
+        "D": "Kotak pena tinta warna-warni dan buku sketsa",
+        "E": "Pisau koki andalan dan kaleng rempah"
+      }
+    },
+    "q4": {
+      "category": "RUANG KERJA · DRAF 04",
+      "prompt": "Di mana aku merasa paling betah bekerja berjam-jam?",
+      "options": {
+        "A": "Dua monitor menyala dengan terminal rapi di malam hari",
+        "B": "Rak rapi berisi instrumen dan catatan riset",
+        "C": "Papan pin yang menghubungkan peta, kronologi, dan bukti",
+        "D": "Meja terang yang dipenuhi warna dan lembar tekstur",
+        "E": "Dapur ramai dengan aroma rempah dan roti hangat"
+      }
+    },
+    "q5": {
+      "category": "APRESIASI · DRAF 05",
+      "prompt": "Pujian mana yang membuat buluku mengembang bangga?",
+      "options": {
+        "A": "\"Langsung jalan—dan cepat banget!\"",
+        "B": "\"Temuanmu mengubah cara kita memahami hal ini!\"",
+        "C": "\"Tidak ada orang lain yang sadar petunjuk tersembunyi itu!\"",
+        "D": "\"Karya ini terasa hidup dan sulit dilupakan.\"",
+        "E": "\"Itu makanan terenak yang pernah kucoba tahun ini.\""
+      }
+    },
+    "q6": {
+      "category": "KOLABORASI · DRAF 06",
+      "prompt": "Bagaimana aku lebih suka bekerja dalam tim petualang?",
+      "options": {
+        "A": "Merancang sistem yang membuat semua orang tetap bergerak",
+        "B": "Menganalisis data dan membagikan temuan yang jelas",
+        "C": "Mengintai lebih dulu untuk mendeteksi jebakan dan celah",
+        "D": "Membentuk tampilan, cerita, dan suasana misi",
+        "E": "Menjaga tim tetap kenyang, bersemangat, dan tersenyum"
+      }
+    },
+    "q7": {
+      "category": "BELAJAR · DRAF 07",
+      "prompt": "Bagaimana caraku paling cepat menguasai keahlian baru?",
+      "options": {
+        "A": "Membuat prototipe kecil dan mengutak-atik sampai paham",
+        "B": "Membaca makalah riset dan memverifikasi setiap klaim",
+        "C": "Mempelajari kasus nyata dan melacak letak kesalahannya",
+        "D": "Meramu inspirasi hingga menemukan gaya sendiri",
+        "E": "Latihan langsung dan iterasi dari rasa serta umpan balik"
+      }
+    },
+    "q8": {
+      "category": "TANTANGAN · DRAF 08",
+      "prompt": "Kerumitan seperti apa yang diam-diam kunikmati untuk diurai?",
+      "options": {
+        "A": "Bug rumit yang hanya muncul di tengah malam",
+        "B": "Anomali yang mematahkan rumus biasanya",
+        "C": "Ruangan terkunci dengan kesaksian yang saling bertentangan",
+        "D": "Kanvas kosong yang menunggu konsep berani",
+        "E": "Menyeimbangkan rasa rumit menjelang jam makan malam"
+      }
+    },
+    "q9": {
+      "category": "RITME · DRAF 09",
+      "prompt": "Ritme kerja seperti apa yang membuatku tetap bersemangat?",
+      "options": {
+        "A": "Sprint fokus mendalam untuk merilis pencapaian nyata",
+        "B": "Pengamatan dan pencatatan yang stabil dan sistematis",
+        "C": "Pengejaran cepat dari satu petunjuk ke petunjuk berikutnya",
+        "D": "Gelombang eksplorasi kreatif lalu penyempurnaan detail",
+        "E": "Persiapan ramai menuju momen penyajian yang meriah"
+      }
+    },
+    "q10": {
+      "category": "RASA INGIN TAHU · DRAF 10",
+      "prompt": "Aku menemukan menara misterius di hutan. Apa yang kuperiksa pertama?",
+      "options": {
+        "A": "Mekanisme kunci roda gigi pada pintunya",
+        "B": "Kristal bercahaya yang berdengung di dinding batu",
+        "C": "Jejak kaki dan goresan di sekitar pintu masuk",
+        "D": "Ukiran relief dan permadani tua di dalamnya",
+        "E": "Perapian dan gudang bahan makanan di lantai dasar"
+      }
+    },
+    "q11": {
+      "category": "WARISAN · DRAF 11",
+      "prompt": "Suatu hari nanti, untuk apa aku ingin dikenang warga kota?",
+      "options": {
+        "A": "Menciptakan alat yang memudahkan kehidupan semua orang",
+        "B": "Membuka rahasia alam semesta",
+        "C": "Menghadirkan kejelasan dan kebenaran pada kasus sulit",
+        "D": "Menciptakan seni yang memantik imajinasi tanpa batas",
+        "E": "Menjalankan kedai legendaris yang dicintai semua orang"
+      }
+    },
+    "q12": {
+      "category": "AKHIR · DRAF 12",
+      "prompt": "Siap mencap formulir serikat? Janji akhir mana yang paling cocok?",
+      "options": {
+        "A": "Terus membangun sistem yang lebih bersih dan cerdas",
+        "B": "Terus mengajukan pertanyaan tajam hingga fakta bersinar",
+        "C": "Tak pernah berhenti memeriksa detail di balik permukaan",
+        "D": "Terus mengubah ide menjadi karya yang hidup dan ekspresif",
+        "E": "Terus meracik kehangatan yang bisa dinikmati bersama"
+      }
+    }
+  },
+  "careers": {
+    "dev": {
+      "title": "DEV KEN",
+      "role": "Arsitek Sistem",
+      "focus": "Arsitektur & Logika",
+      "spriteAlt": "Sprite Dev Ken",
+      "reasons": [
+        "Pilihanmu cenderung pada pemecahan masalah terstruktur, prototipe, dan membangun alat yang andal.",
+        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
+      ]
+    },
+    "lab": {
+      "title": "LAB KEN",
+      "role": "Peneliti Lapangan",
+      "focus": "Eksperimen & Teori",
+      "spriteAlt": "Sprite Lab Ken",
+      "reasons": [
+        "Pilihanmu mengarah pada eksperimen cermat, pengukuran, dan mencari tahu cara kerja sesuatu.",
+        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
+      ]
+    },
+    "sleuth": {
+      "title": "SLEUTH KEN",
+      "role": "Detektif Pola",
+      "focus": "Observasi & Kebenaran",
+      "spriteAlt": "Sprite Sleuth Ken",
+      "reasons": [
+        "Pilihanmu menonjolkan ketajaman observasi, pelacakan petunjuk, dan menguak detail tersembunyi.",
+        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
+      ]
+    },
+    "artist": {
+      "title": "ARTIST KEN",
+      "role": "Kreator Visual",
+      "focus": "Ekspresi & Desain",
+      "spriteAlt": "Sprite Artist Ken",
+      "reasons": [
+        "Pilihanmu condong pada cerita visual, orisinalitas, dan karya yang ekspresif.",
+        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
+      ]
+    },
+    "chef": {
+      "title": "CHEF KEN",
+      "role": "Perajin Kuliner",
+      "focus": "Keramahan & Keterampilan",
+      "spriteAlt": "Sprite Chef Ken",
+      "reasons": [
+        "Pilihanmu berfokus pada keterampilan langsung, keseimbangan rasa, dan menyatukan orang-orang.",
+        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
+      ]
+    },
+    "sage": {
+      "title": "SAGE KEN",
+      "role": "Pemandu Seimbang",
+      "focus": "Kebijaksanaan & Harmoni",
+      "spriteAlt": "Sprite Sage Ken",
+      "reasons": [
+        "Pilihanmu seimbang di banyak jalur, cocok dengan peran pemandu hutan yang serba bisa.",
+        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
+      ]
+    }
+  }
+}

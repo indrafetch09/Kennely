@@ -53,10 +53,10 @@
 
   /* Hover Card Defaults */
   --hc-bg: var(--color-surface);
-  --hc-border: var(--color-ink);
+  --hc-border: var(--color-badge-dark);
   --hc-primary: var(--color-badge-dark);
   --hc-radius: 0;
-  --hc-shadow-offset: 4px;
+  --hc-shadow-offset: 6px;
 }
 
 @theme inline {
@@ -137,6 +137,11 @@
       border-color 0.15s ease,
       box-shadow 0.15s ease,
       transform 0.15s ease;
+  }
+
+  [data-slot='button'][data-variant='outline'] {
+    --hc-border: #ffffff;
+    --hc-primary: #ffffff;
   }
 
   /* Keyboard focus (works on focusable elements and containers with inputs/links) */
