@@ -1,0 +1,1177 @@
+{
+  "metadata": {
+    "systemName": "Super Career Quest — Sistem Pakar Konseling Karir Multidisiplin",
+    "version": "3.0.0",
+    "inferenceMethod": "3-Level Forward Chaining + Certainty Factor (MYCIN Model)",
+    "totalBaseFacts": 45,
+    "totalIntermediateFacts": 24,
+    "totalSpecializationFacts": 16,
+    "totalCareerGoals": 20,
+    "totalRules": 60
+  },
+  "stages10": [
+    {
+      "stage": 1,
+      "code": "STAGE-01",
+      "title": "THE SPARK I",
+      "subtitle": "Eksplorasi Minat Utama",
+      "factIds": [
+        "F01",
+        "F02",
+        "F03",
+        "F04"
+      ]
+    },
+    {
+      "stage": 2,
+      "code": "STAGE-02",
+      "title": "THE SPARK II",
+      "subtitle": "Minat Sosial & Infrastruktur",
+      "factIds": [
+        "F05",
+        "F06",
+        "F07",
+        "F08"
+      ]
+    },
+    {
+      "stage": 3,
+      "code": "STAGE-03",
+      "title": "THE SPARK III",
+      "subtitle": "Minat Media, Nilai & Lingkungan",
+      "factIds": [
+        "F09",
+        "F10",
+        "F11",
+        "F12"
+      ]
+    },
+    {
+      "stage": 4,
+      "code": "STAGE-04",
+      "title": "BRAIN POWER I",
+      "subtitle": "Pola Pikir Spasial & Logis",
+      "factIds": [
+        "F13",
+        "F14",
+        "F15",
+        "F16"
+      ]
+    },
+    {
+      "stage": 5,
+      "code": "STAGE-05",
+      "title": "BRAIN POWER II",
+      "subtitle": "Analisis & Argumentasi",
+      "factIds": [
+        "F17",
+        "F18",
+        "F19",
+        "F20"
+      ]
+    },
+    {
+      "stage": 6,
+      "code": "STAGE-06",
+      "title": "BRAIN POWER III",
+      "subtitle": "Estetika & Evaluasi Sistem",
+      "factIds": [
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ]
+    },
+    {
+      "stage": 7,
+      "code": "STAGE-07",
+      "title": "SKILL ARSENAL I",
+      "subtitle": "Bekal Teknis & Empati",
+      "factIds": [
+        "F25",
+        "F26",
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "stage": 8,
+      "code": "STAGE-08",
+      "title": "SKILL ARSENAL II",
+      "subtitle": "Eksekusi Lapangan & Komunikasi",
+      "factIds": [
+        "F29",
+        "F30",
+        "F31",
+        "F32"
+      ]
+    },
+    {
+      "stage": 9,
+      "code": "STAGE-09",
+      "title": "QUEST STYLE",
+      "subtitle": "Ritme Kerja & Metodologi",
+      "factIds": [
+        "F33",
+        "F34",
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "stage": 10,
+      "code": "STAGE-10",
+      "title": "FINAL CASTLE",
+      "subtitle": "Lingkungan, Risiko & Nilai Hidup",
+      "factIds": [
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45"
+      ]
+    }
+  ],
+  "baseFacts": [
+    {
+      "id": "F01",
+      "category": "Minat & Ketertarikan",
+      "stage": 1,
+      "statement": "Tertarik mengamati tata letak bangunan, interior, dan estetika ruang kota."
+    },
+    {
+      "id": "F02",
+      "category": "Minat & Ketertarikan",
+      "stage": 1,
+      "statement": "Suka menelusuri arus keluar-masuk uang, laporan laba rugi, dan efisiensi biaya."
+    },
+    {
+      "id": "F03",
+      "category": "Minat & Ketertarikan",
+      "stage": 1,
+      "statement": "Tertarik membongkar cara kerja aplikasi, sistem digital, dan otomasi data."
+    },
+    {
+      "id": "F04",
+      "category": "Minat & Ketertarikan",
+      "stage": 1,
+      "statement": "Penasaran dengan alasan di balik perilaku, emosi, dan motivasi manusia."
+    },
+    {
+      "id": "F05",
+      "category": "Minat & Ketertarikan",
+      "stage": 2,
+      "statement": "Suka membedah aturan, pasal hukum, keadilan, dan kebijakan publik."
+    },
+    {
+      "id": "F06",
+      "category": "Minat & Ketertarikan",
+      "stage": 2,
+      "statement": "Tertarik pada cara kerja proyek infrastruktur fisik seperti jembatan, gedung, dan jalan."
+    },
+    {
+      "id": "F07",
+      "category": "Minat & Ketertarikan",
+      "stage": 2,
+      "statement": "Suka merancang strategi produk, tren pasar, dan cara menarik perhatian konsumen."
+    },
+    {
+      "id": "F08",
+      "category": "Minat & Ketertarikan",
+      "stage": 2,
+      "statement": "Peduli pada isu kesehatan masyarakat, gizi, pencegahan penyakit, dan kualitas hidup."
+    },
+    {
+      "id": "F09",
+      "category": "Minat & Ketertarikan",
+      "stage": 3,
+      "statement": "Senang merangkai cerita, narasi visual, video, atau pesan komunikasi massa."
+    },
+    {
+      "id": "F10",
+      "category": "Minat & Ketertarikan",
+      "stage": 3,
+      "statement": "Tertarik pada pergerakan investasi, pasar modal, dan valuasi nilai bisnis."
+    },
+    {
+      "id": "F11",
+      "category": "Minat & Ketertarikan",
+      "stage": 3,
+      "statement": "Suka mempelajari bagaimana manusia berinteraksi dengan layar dan antarmuka digital."
+    },
+    {
+      "id": "F12",
+      "category": "Minat & Ketertarikan",
+      "stage": 3,
+      "statement": "Tertarik pada konsep bangunan hijau (green building) dan tata kota ramah lingkungan."
+    },
+    {
+      "id": "F13",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 4,
+      "statement": "Mudah membayangkan objek 2D menjadi bentuk ruang 3D di dalam kepala."
+    },
+    {
+      "id": "F14",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 4,
+      "statement": "Sangat teliti menemukan selisih angka kecil atau kesalahan detail dalam dokumen."
+    },
+    {
+      "id": "F15",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 4,
+      "statement": "Suka memecahkan teka-teki logika, pola matematis, dan algoritma bertahap."
+    },
+    {
+      "id": "F16",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 4,
+      "statement": "Cepat menangkap perasaan orang lain hanya dari nada bicara atau ekspresi wajah."
+    },
+    {
+      "id": "F17",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 5,
+      "statement": "Mampu menyusun argumen terstruktur untuk membela atau menguji suatu pendapat."
+    },
+    {
+      "id": "F18",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 5,
+      "statement": "Terbiasa menghitung beban, ukuran presisi, dan keseimbangan fisik suatu konstruksi."
+    },
+    {
+      "id": "F19",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 5,
+      "statement": "Mampu melihat peluang usaha dari masalah yang sering dikeluhkan orang sekitar."
+    },
+    {
+      "id": "F20",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 5,
+      "statement": "Terbiasa membaca data statistik atau grafik untuk menarik kesimpulan objektif."
+    },
+    {
+      "id": "F21",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 6,
+      "statement": "Peka terhadap kombinasi warna, tipografi, proporsi visual, dan keindahan bentuk."
+    },
+    {
+      "id": "F22",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 6,
+      "statement": "Mampu menyederhanakan informasi rumit menjadi bahasa yang mudah dipahami awam."
+    },
+    {
+      "id": "F23",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 6,
+      "statement": "Cermat menganalisis sebab-akibat suatu gejala atau masalah yang bersifat sistemik."
+    },
+    {
+      "id": "F24",
+      "category": "Pola Pikir & Kemampuan Kognitif",
+      "stage": 6,
+      "statement": "Kritis dalam memeriksa kepatuhan suatu prosedur terhadap standar baku yang berlaku."
+    },
+    {
+      "id": "F25",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 7,
+      "statement": "Pernah mencoba membuat sketsa denah, model 3D (SketchUp/CAD), atau maket."
+    },
+    {
+      "id": "F26",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 7,
+      "statement": "Nyaman mengolah tabel angka besar, rumus spreadsheet, atau pembukuan dasar."
+    },
+    {
+      "id": "F27",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 7,
+      "statement": "Pernah menulis kode program, kueri basis data, atau skrip otomasi sederhana."
+    },
+    {
+      "id": "F28",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 7,
+      "statement": "Sering menjadi tempat curhat dan penengah saat teman mengalami konflik."
+    },
+    {
+      "id": "F29",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 8,
+      "statement": "Suka membaca dokumen formal, kontrak, atau menyusun ringkasan peraturan."
+    },
+    {
+      "id": "F30",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 8,
+      "statement": "Tidak masalah bekerja di lapangan terbuka yang dinamis dan penuh aktivitas fisik."
+    },
+    {
+      "id": "F31",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 8,
+      "statement": "Percaya diri melakukan presentasi, negosiasi, atau meyakinkan audiens."
+    },
+    {
+      "id": "F32",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 8,
+      "statement": "Suka membuat karya kreatif seperti desain grafis, foto, video, atau artikel."
+    },
+    {
+      "id": "F33",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 9,
+      "statement": "Terbiasa menyusun jadwal kerja, membagi tugas tim, dan memantau tenggat waktu."
+    },
+    {
+      "id": "F34",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 9,
+      "statement": "Suka melakukan riset mendalam, wawancara responden, atau observasi lapangan."
+    },
+    {
+      "id": "F35",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 9,
+      "statement": "Nyaman bekerja dengan standar akurasi tinggi di mana kesalahan kecil berdampak besar."
+    },
+    {
+      "id": "F36",
+      "category": "Gaya Kerja & Keterampilan Awal",
+      "stage": 9,
+      "statement": "Suka bereksperimen dengan cara baru tanpa terpaku pada satu metode lama."
+    },
+    {
+      "id": "F37",
+      "category": "Lingkungan Kerja, Risiko & Nilai Hidup",
+      "stage": 10,
+      "statement": "Lebih menyukai lingkungan kerja terstruktur dengan aturan dan alur kerja yang jelas."
+    },
+    {
+      "id": "F38",
+      "category": "Lingkungan Kerja, Risiko & Nilai Hidup",
+      "stage": 10,
+      "statement": "Lebih menyukai ruang kerja kreatif yang fleksibel dan bebas berekspresi."
+    },
+    {
+      "id": "F39",
+      "category": "Lingkungan Kerja, Risiko & Nilai Hidup",
+      "stage": 10,
+      "statement": "Siap memikul tanggung jawab besar terkait keselamatan fisik atau legalitas proyek."
+    },
+    {
+      "id": "F40",
+      "category": "Lingkungan Kerja, Risiko & Nilai Hidup",
+      "stage": 10,
+      "statement": "Berani mengambil risiko terukur demi pertumbuhan dan inovasi cepat."
+    },
+    {
+      "id": "F41",
+      "category": "Lingkungan Kerja, Risiko & Nilai Hidup",
+      "stage": 10,
+      "statement": "Ingin hasil kerja yang wujud fisiknya bisa dilihat dan dipakai masyarakat luas."
+    },
+    {
+      "id": "F42",
+      "category": "Lingkungan Kerja, Risiko & Nilai Hidup",
+      "stage": 10,
+      "statement": "Ingin pekerjaan yang berdampak langsung pada kesehatan atau kesejahteraan sosial."
+    },
+    {
+      "id": "F43",
+      "category": "Lingkungan Kerja, Risiko & Nilai Hidup",
+      "stage": 10,
+      "statement": "Mengutamakan integritas, transparansi data, dan kepatuhan etika profesi."
+    },
+    {
+      "id": "F44",
+      "category": "Lingkungan Kerja, Risiko & Nilai Hidup",
+      "stage": 10,
+      "statement": "Tertarik membangun karier global atau remote di ekosistem digital modern."
+    },
+    {
+      "id": "F45",
+      "category": "Lingkungan Kerja, Risiko & Nilai Hidup",
+      "stage": 10,
+      "statement": "Siap menempuh ujian sertifikasi profesi lanjutan (seperti CPA, STRA, Advokat, dll.)."
+    }
+  ],
+  "rulesLevel1": [
+    {
+      "id": "L1-01",
+      "level": 1,
+      "conditions": [
+        "F01",
+        "F13"
+      ],
+      "thenCode": "IF01",
+      "thenKey": "bakat_spasial_arsitektural",
+      "description": "Kepekaan estetika ruang & visualisasi 3D",
+      "cf": 0.85
+    },
+    {
+      "id": "L1-02",
+      "level": 1,
+      "conditions": [
+        "F06",
+        "F18"
+      ],
+      "thenCode": "IF02",
+      "thenKey": "bakat_rekayasa_struktur",
+      "description": "Pemahaman beban fisik & rekayasa konstruksi",
+      "cf": 0.88
+    },
+    {
+      "id": "L1-03",
+      "level": 1,
+      "conditions": [
+        "F21",
+        "F32"
+      ],
+      "thenCode": "IF03",
+      "thenKey": "bakat_estetika_visual",
+      "description": "Kemampuan eksekusi desain & komposisi visual",
+      "cf": 0.82
+    },
+    {
+      "id": "L1-04",
+      "level": 1,
+      "conditions": [
+        "F14",
+        "F24"
+      ],
+      "thenCode": "IF04",
+      "thenKey": "bakat_audit_ketelitian",
+      "description": "Ketelitian tinggi terhadap detail & kepatuhan standar",
+      "cf": 0.9
+    },
+    {
+      "id": "L1-05",
+      "level": 1,
+      "conditions": [
+        "F02",
+        "F26"
+      ],
+      "thenCode": "IF05",
+      "thenKey": "bakat_analisis_keuangan",
+      "description": "Kecakapan mengolah laporan keuangan & anggaran",
+      "cf": 0.88
+    },
+    {
+      "id": "L1-06",
+      "level": 1,
+      "conditions": [
+        "F02",
+        "F10"
+      ],
+      "thenCode": "IF06",
+      "thenKey": "bakat_valuasi_investasi",
+      "description": "Pemahaman arus modal, aset, dan valuasi bisnis",
+      "cf": 0.84
+    },
+    {
+      "id": "L1-07",
+      "level": 1,
+      "conditions": [
+        "F03",
+        "F15"
+      ],
+      "thenCode": "IF07",
+      "thenKey": "bakat_logika_pemrograman",
+      "description": "Pola pikir algoritmik & pemecahan masalah sistem",
+      "cf": 0.9
+    },
+    {
+      "id": "L1-08",
+      "level": 1,
+      "conditions": [
+        "F15",
+        "F20"
+      ],
+      "thenCode": "IF08",
+      "thenKey": "bakat_analitika_data",
+      "description": "Kemampuan membaca pola statistik & kuantitatif",
+      "cf": 0.86
+    },
+    {
+      "id": "L1-09",
+      "level": 1,
+      "conditions": [
+        "F11",
+        "F21"
+      ],
+      "thenCode": "IF09",
+      "thenKey": "bakat_desain_interaksi_ux",
+      "description": "Kepekaan merancang antarmuka manusia-komputer",
+      "cf": 0.85
+    },
+    {
+      "id": "L1-10",
+      "level": 1,
+      "conditions": [
+        "F04",
+        "F16"
+      ],
+      "thenCode": "IF10",
+      "thenKey": "bakat_empati_konseling",
+      "description": "Kepekaan psikologis & empati interpersonal",
+      "cf": 0.88
+    },
+    {
+      "id": "L1-11",
+      "level": 1,
+      "conditions": [
+        "F16",
+        "F28"
+      ],
+      "thenCode": "IF11",
+      "thenKey": "bakat_mediasi_sdm",
+      "description": "Kemampuan mendengar aktif & resolusi konflik",
+      "cf": 0.84
+    },
+    {
+      "id": "L1-12",
+      "level": 1,
+      "conditions": [
+        "F05",
+        "F17"
+      ],
+      "thenCode": "IF12",
+      "thenKey": "bakat_argumentasi_legal",
+      "description": "Penalaran normatif & penyusunan argumen hukum",
+      "cf": 0.9
+    },
+    {
+      "id": "L1-13",
+      "level": 1,
+      "conditions": [
+        "F24",
+        "F29"
+      ],
+      "thenCode": "IF13",
+      "thenKey": "bakat_kepatuhan_regulasi",
+      "description": "Kecermatan menelaah kontrak & kepatuhan regulasi",
+      "cf": 0.86
+    },
+    {
+      "id": "L1-14",
+      "level": 1,
+      "conditions": [
+        "F07",
+        "F19"
+      ],
+      "thenCode": "IF14",
+      "thenKey": "bakat_strategi_pasar",
+      "description": "Kejelian membaca kebutuhan pasar & peluang produk",
+      "cf": 0.85
+    },
+    {
+      "id": "L1-15",
+      "level": 1,
+      "conditions": [
+        "F17",
+        "F31"
+      ],
+      "thenCode": "IF15",
+      "thenKey": "bakat_persuasi_negosiasi",
+      "description": "Kemampuan komunikasi persuasif & negosiasi",
+      "cf": 0.84
+    },
+    {
+      "id": "L1-16",
+      "level": 1,
+      "conditions": [
+        "F08",
+        "F23"
+      ],
+      "thenCode": "IF16",
+      "thenKey": "bakat_investigasi_kesehatan",
+      "description": "Analisis faktor risiko & pola masalah kesehatan",
+      "cf": 0.88
+    },
+    {
+      "id": "L1-17",
+      "level": 1,
+      "conditions": [
+        "F08",
+        "F22"
+      ],
+      "thenCode": "IF17",
+      "thenKey": "bakat_edukasi_publik",
+      "description": "Kemampuan menerjemahkan isu kesehatan bagi awam",
+      "cf": 0.82
+    },
+    {
+      "id": "L1-18",
+      "level": 1,
+      "conditions": [
+        "F09",
+        "F22"
+      ],
+      "thenCode": "IF18",
+      "thenKey": "bakat_storytelling_media",
+      "description": "Kemampuan menyusun narasi & pesan komunikasi",
+      "cf": 0.86
+    },
+    {
+      "id": "L1-19",
+      "level": 1,
+      "conditions": [
+        "F20",
+        "F34"
+      ],
+      "thenCode": "IF19",
+      "thenKey": "bakat_riset_lapangan",
+      "description": "Kemampuan menggali wawasan dari data & responden",
+      "cf": 0.83
+    },
+    {
+      "id": "L1-20",
+      "level": 1,
+      "conditions": [
+        "F31",
+        "F33"
+      ],
+      "thenCode": "IF20",
+      "thenKey": "bakat_kepemimpinan_proyek",
+      "description": "Kemampuan mengoordinasi tim & mengawal target",
+      "cf": 0.85
+    },
+    {
+      "id": "L1-21",
+      "level": 1,
+      "conditions": [
+        "F30",
+        "F39"
+      ],
+      "thenCode": "IF21",
+      "thenKey": "kesiapan_kerja_lapangan",
+      "description": "Kesiapan memimpin eksekusi teknis di lapangan",
+      "cf": 0.84
+    },
+    {
+      "id": "L1-22",
+      "level": 1,
+      "conditions": [
+        "F35",
+        "F37"
+      ],
+      "thenCode": "IF22",
+      "thenKey": "kesiapan_tata_kelola_formal",
+      "description": "Kenyamanan bekerja dalam sistem akurasi & SOP ketat",
+      "cf": 0.86
+    },
+    {
+      "id": "L1-23",
+      "level": 1,
+      "conditions": [
+        "F36",
+        "F44"
+      ],
+      "thenCode": "IF23",
+      "thenKey": "orientasi_inovasi_digital",
+      "description": "Adaptabilitas tinggi terhadap ekosistem kerja digital",
+      "cf": 0.84
+    },
+    {
+      "id": "L1-24",
+      "level": 1,
+      "conditions": [
+        "F43",
+        "F45"
+      ],
+      "thenCode": "IF24",
+      "thenKey": "komitmen_profesi_lisensi",
+      "description": "Komitmen etika profesi & jalur sertifikasi resmi",
+      "cf": 0.88
+    }
+  ],
+  "rulesLevel2": [
+    {
+      "id": "L2-01",
+      "level": 2,
+      "conditions": [
+        "IF01",
+        "F12",
+        "F25"
+      ],
+      "thenCode": "SF01",
+      "thenKey": "spesialis_perancang_ruang",
+      "description": "Siap merancang bangunan & tata ruang berkelanjutan",
+      "cf": 0.9
+    },
+    {
+      "id": "L2-02",
+      "level": 2,
+      "conditions": [
+        "IF01",
+        "IF02",
+        "F41"
+      ],
+      "thenCode": "SF02",
+      "thenKey": "spesialis_infrastruktur_kota",
+      "description": "Perpaduan estetika ruang & rekayasa fisik skala besar",
+      "cf": 0.91
+    },
+    {
+      "id": "L2-03",
+      "level": 2,
+      "conditions": [
+        "IF02",
+        "IF21",
+        "F33"
+      ],
+      "thenCode": "SF03",
+      "thenKey": "spesialis_konstruksi_sipil",
+      "description": "Pengendalian struktur & manajemen proyek lapangan",
+      "cf": 0.92
+    },
+    {
+      "id": "L2-04",
+      "level": 2,
+      "conditions": [
+        "IF04",
+        "IF22",
+        "IF24"
+      ],
+      "thenCode": "SF04",
+      "thenKey": "spesialis_audit_kepatuhan",
+      "description": "Kesiapan penuh di bidang pemeriksaan & kepatuhan finansial",
+      "cf": 0.94
+    },
+    {
+      "id": "L2-05",
+      "level": 2,
+      "conditions": [
+        "IF05",
+        "IF06",
+        "F31"
+      ],
+      "thenCode": "SF05",
+      "thenKey": "spesialis_keuangan_korporat",
+      "description": "Analisis valuasi, anggaran, & strategi pendanaan bisnis",
+      "cf": 0.89
+    },
+    {
+      "id": "L2-06",
+      "level": 2,
+      "conditions": [
+        "IF07",
+        "IF23",
+        "F27"
+      ],
+      "thenCode": "SF06",
+      "thenKey": "spesialis_rekayasa_sistem",
+      "description": "Pengembangan arsitektur perangkat lunak modern",
+      "cf": 0.93
+    },
+    {
+      "id": "L2-07",
+      "level": 2,
+      "conditions": [
+        "IF08",
+        "IF19",
+        "F27"
+      ],
+      "thenCode": "SF07",
+      "thenKey": "spesialis_sains_data",
+      "description": "Pemodelan data kuantitatif & penggalian insight bisnis",
+      "cf": 0.91
+    },
+    {
+      "id": "L2-08",
+      "level": 2,
+      "conditions": [
+        "IF09",
+        "IF19",
+        "F38"
+      ],
+      "thenCode": "SF08",
+      "thenKey": "spesialis_riset_desain_ux",
+      "description": "Perancangan pengalaman pengguna berbasis riset perilaku",
+      "cf": 0.89
+    },
+    {
+      "id": "L2-09",
+      "level": 2,
+      "conditions": [
+        "IF10",
+        "IF11",
+        "IF20"
+      ],
+      "thenCode": "SF09",
+      "thenKey": "spesialis_organisasi_sdm",
+      "description": "Pengembangan talenta, budaya kerja, & manajemen SDM",
+      "cf": 0.9
+    },
+    {
+      "id": "L2-10",
+      "level": 2,
+      "conditions": [
+        "IF12",
+        "IF13",
+        "IF24"
+      ],
+      "thenCode": "SF10",
+      "thenKey": "spesialis_hukum_korporasi",
+      "description": "Perancangan kontrak, mitigasi risiko hukum, & litigasi",
+      "cf": 0.93
+    },
+    {
+      "id": "L2-11",
+      "level": 2,
+      "conditions": [
+        "IF12",
+        "IF15",
+        "F42"
+      ],
+      "thenCode": "SF11",
+      "thenKey": "spesialis_kebijakan_publik",
+      "description": "Perumusan regulasi, advokasi sosial, & tata kelola publik",
+      "cf": 0.88
+    },
+    {
+      "id": "L2-12",
+      "level": 2,
+      "conditions": [
+        "IF14",
+        "IF20",
+        "F40"
+      ],
+      "thenCode": "SF12",
+      "thenKey": "spesialis_pertumbuhan_produk",
+      "description": "Eksekusi strategi produk & ekspansi pasar berbasis target",
+      "cf": 0.9
+    },
+    {
+      "id": "L2-13",
+      "level": 2,
+      "conditions": [
+        "IF16",
+        "IF19",
+        "F42"
+      ],
+      "thenCode": "SF13",
+      "thenKey": "spesialis_epidemiologi_sehat",
+      "description": "Analisis pola penyakit & intervensi kesehatan populasi",
+      "cf": 0.91
+    },
+    {
+      "id": "L2-14",
+      "level": 2,
+      "conditions": [
+        "IF17",
+        "IF18",
+        "F42"
+      ],
+      "thenCode": "SF14",
+      "thenKey": "spesialis_promosi_kesehatan",
+      "description": "Edukasi gizi, perubahan perilaku sehat, & kampanye publik",
+      "cf": 0.87
+    },
+    {
+      "id": "L2-15",
+      "level": 2,
+      "conditions": [
+        "IF03",
+        "IF18",
+        "F38"
+      ],
+      "thenCode": "SF15",
+      "thenKey": "spesialis_produksi_kreatif",
+      "description": "Penyutradaraan visual, merek, & produksi konten media",
+      "cf": 0.9
+    },
+    {
+      "id": "L2-16",
+      "level": 2,
+      "conditions": [
+        "IF08",
+        "IF18",
+        "IF19"
+      ],
+      "thenCode": "SF16",
+      "thenKey": "spesialis_jurnalisme_data",
+      "description": "Investigasi fakta berbasis data & pelaporan mendalam",
+      "cf": 0.88
+    }
+  ],
+  "rulesLevel3": [
+    {
+      "id": "R-01",
+      "level": 3,
+      "conditions": [
+        "SF01",
+        "F41"
+      ],
+      "careerTitle": "Arsitek & Perancang Tata Ruang",
+      "careerEn": "Architect / Interior Architect",
+      "domain": "Arsitektur",
+      "characterArchetype": "THE MASTER BUILDER",
+      "cf": 0.95
+    },
+    {
+      "id": "R-02",
+      "level": 3,
+      "conditions": [
+        "SF02",
+        "F25"
+      ],
+      "careerTitle": "Perencana Wilayah & Tata Kota",
+      "careerEn": "Urban & Regional Planner",
+      "domain": "Arsitektur & Tata Kota",
+      "characterArchetype": "THE CITY VISIONARY",
+      "cf": 0.91
+    },
+    {
+      "id": "R-03",
+      "level": 3,
+      "conditions": [
+        "SF03",
+        "F45"
+      ],
+      "careerTitle": "Insinyur Sipil & Manajer Konstruksi",
+      "careerEn": "Civil Engineer / Site Manager",
+      "domain": "Teknik Sipil",
+      "characterArchetype": "THE IRON TITAN",
+      "cf": 0.95
+    },
+    {
+      "id": "R-04",
+      "level": 3,
+      "conditions": [
+        "SF04",
+        "F26"
+      ],
+      "careerTitle": "Akuntan Publik & Auditor Keuangan",
+      "careerEn": "Certified Public Accountant",
+      "domain": "Akuntansi & Audit",
+      "characterArchetype": "THE LEDGER GUARDIAN",
+      "cf": 0.96
+    },
+    {
+      "id": "R-05",
+      "level": 3,
+      "conditions": [
+        "SF05",
+        "F40"
+      ],
+      "careerTitle": "Analis Keuangan & Investasi Korporat",
+      "careerEn": "Financial & Investment Analyst",
+      "domain": "Keuangan & Bisnis",
+      "characterArchetype": "THE CAPITAL ORACLE",
+      "cf": 0.92
+    },
+    {
+      "id": "R-06",
+      "level": 3,
+      "conditions": [
+        "SF06",
+        "F15"
+      ],
+      "careerTitle": "Rekayasawan Perangkat Lunak",
+      "careerEn": "Software Engineer / System Architect",
+      "domain": "Teknologi Informasi",
+      "characterArchetype": "THE CODE ALCHEMIST",
+      "cf": 0.95
+    },
+    {
+      "id": "R-07",
+      "level": 3,
+      "conditions": [
+        "SF07",
+        "F20"
+      ],
+      "careerTitle": "Ilmuwan Data & Analis BI",
+      "careerEn": "Data Scientist / Business Intelligence",
+      "domain": "Data & Teknologi",
+      "characterArchetype": "THE DATA SEER",
+      "cf": 0.94
+    },
+    {
+      "id": "R-08",
+      "level": 3,
+      "conditions": [
+        "SF08",
+        "F32"
+      ],
+      "careerTitle": "Perancang Pengalaman Pengguna",
+      "careerEn": "UI/UX Designer & Product Researcher",
+      "domain": "Desain & Teknologi",
+      "characterArchetype": "THE PIXEL EMPATH",
+      "cf": 0.92
+    },
+    {
+      "id": "R-09",
+      "level": 3,
+      "conditions": [
+        "SF09",
+        "F37"
+      ],
+      "careerTitle": "Psikolog Industri & Mitra Bisnis SDM",
+      "careerEn": "HR Business Partner",
+      "domain": "Psikologi & SDM",
+      "characterArchetype": "THE GUILD MENTOR",
+      "cf": 0.93
+    },
+    {
+      "id": "R-10",
+      "level": 3,
+      "conditions": [
+        "IF10",
+        "F28",
+        "F42"
+      ],
+      "careerTitle": "Konselor Karier & Psikolog Pendidikan/Klinis",
+      "careerEn": "Career & Clinical Counselor",
+      "domain": "Psikologi & Konseling",
+      "characterArchetype": "THE SOUL HEALER",
+      "cf": 0.89
+    },
+    {
+      "id": "R-11",
+      "level": 3,
+      "conditions": [
+        "SF10",
+        "F29"
+      ],
+      "careerTitle": "Konsultan Hukum Korporasi & Kontrak",
+      "careerEn": "Corporate Legal Counsel",
+      "domain": "Hukum & Regulasi",
+      "characterArchetype": "THE CODEX KNIGHT",
+      "cf": 0.95
+    },
+    {
+      "id": "R-12",
+      "level": 3,
+      "conditions": [
+        "SF11",
+        "F31"
+      ],
+      "careerTitle": "Analis Kebijakan Publik & Regulasi",
+      "careerEn": "Public Policy & Regulatory Analyst",
+      "domain": "Hukum & Kebijakan",
+      "characterArchetype": "THE CIVIC DIPLOMAT",
+      "cf": 0.9
+    },
+    {
+      "id": "R-13",
+      "level": 3,
+      "conditions": [
+        "SF12",
+        "IF15"
+      ],
+      "careerTitle": "Manajer Produk & Strategi Pertumbuhan",
+      "careerEn": "Product & Growth Manager",
+      "domain": "Bisnis & Manajemen",
+      "characterArchetype": "THE QUEST COMMANDER",
+      "cf": 0.93
+    },
+    {
+      "id": "R-14",
+      "level": 3,
+      "conditions": [
+        "IF14",
+        "IF18",
+        "F40"
+      ],
+      "careerTitle": "Ahli Strategi Merek & Pemasaran",
+      "careerEn": "Brand & Marketing Strategist",
+      "domain": "Bisnis & Pemasaran",
+      "characterArchetype": "THE HERALD BARD",
+      "cf": 0.9
+    },
+    {
+      "id": "R-15",
+      "level": 3,
+      "conditions": [
+        "SF13",
+        "F24"
+      ],
+      "careerTitle": "Analis Kesehatan Masyarakat & Epidemiolog",
+      "careerEn": "Public Health Analyst",
+      "domain": "Kesehatan Masyarakat",
+      "characterArchetype": "THE VITAL SENTINEL",
+      "cf": 0.93
+    },
+    {
+      "id": "R-16",
+      "level": 3,
+      "conditions": [
+        "SF14",
+        "F34"
+      ],
+      "careerTitle": "Konsultan Gizi & Promosi Kesehatan",
+      "careerEn": "Nutrition & Health Educator",
+      "domain": "Kesehatan & Nutrisi",
+      "characterArchetype": "THE LIFE ALCHEMIST",
+      "cf": 0.89
+    },
+    {
+      "id": "R-17",
+      "level": 3,
+      "conditions": [
+        "SF15",
+        "F32"
+      ],
+      "careerTitle": "Pengarah Kreatif & Produser Media",
+      "careerEn": "Creative Director & Media Producer",
+      "domain": "Komunikasi & Media",
+      "characterArchetype": "THE PRISM WEAVER",
+      "cf": 0.92
+    },
+    {
+      "id": "R-18",
+      "level": 3,
+      "conditions": [
+        "SF16",
+        "F29"
+      ],
+      "careerTitle": "Jurnalis Investigasi & Pencerita Data",
+      "careerEn": "Investigative & Data Journalist",
+      "domain": "Komunikasi & Jurnalistik",
+      "characterArchetype": "THE TRUTH SEEKER",
+      "cf": 0.91
+    },
+    {
+      "id": "R-19",
+      "level": 3,
+      "conditions": [
+        "IF05",
+        "IF07",
+        "F44"
+      ],
+      "careerTitle": "Analis Produk Teknologi Finansial",
+      "careerEn": "FinTech Product Analyst",
+      "domain": "Hibrida Keuangan–IT",
+      "characterArchetype": "THE CYBER BANKER",
+      "cf": 0.9
+    },
+    {
+      "id": "R-20",
+      "level": 3,
+      "conditions": [
+        "IF13",
+        "IF07",
+        "F35"
+      ],
+      "careerTitle": "Spesialis Tata Kelola & Kepatuhan IT",
+      "careerEn": "IT Governance, Risk & Compliance",
+      "domain": "Hibrida Hukum–IT",
+      "characterArchetype": "THE SHIELD WARDEN",
+      "cf": 0.91
+    }
+  ]
+}

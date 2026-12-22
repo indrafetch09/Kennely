@@ -1,173 +1,186 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { ArrowRight } from 'lucide-react';
-import { PLACEHOLDER_QUESTIONS, type OptionId } from '@kennely-quest/shared';
+import {
+  BASE_FACT_MAP,
+  CAREER_KB,
+  MYCIN_CERTAINTY_LEVELS,
+  type UserFactValues,
+} from '@kennely-quest/shared';
 import kennelyIdleGif from '../../assets/char/kennely-animated.gif';
 import { QuestProgressBar } from '@/components/QuestProgressBar';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-const AUTO_ADVANCE_MS = 180;
-
 export default function QuestPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, OptionId>>({});
-  const advanceTimerRef = useRef<number | null>(null);
+  const [stageIndex, setStageIndex] = useState(0);
+  const [facts, setFacts] = useState<UserFactValues>({});
 
-  const questions = PLACEHOLDER_QUESTIONS;
-  const total = questions.length;
-  const currentQuestion = questions[step];
-  const selectedOption = answers[currentQuestion.id];
-  const isLastQuestion = step === total - 1;
+  const stages = CAREER_KB.stages10;
+  const totalStages = stages.length;
+  const currentStage = stages[stageIndex];
+  const isLastStage = stageIndex === totalStages - 1;
 
-  const clearPendingAdvance = () => {
-    if (advanceTimerRef.current !== null) {
-      window.clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = null;
-    }
-  };
-
-  useEffect(() => {
-    return () => clearPendingAdvance();
-  }, []);
-
-  const finishQuest = (nextAnswers: Record<string, OptionId>) => {
-    navigate('/inference', { state: { answers: nextAnswers } });
-  };
+  const activeInStage = currentStage.factIds.filter(
+    (id) => (facts[id] ?? 0) > 0
+  ).length;
 
   const handleBack = () => {
-    clearPendingAdvance();
-    if (step === 0) {
+    if (stageIndex === 0) {
       navigate('/');
       return;
     }
-    setStep((prev) => prev - 1);
+    setStageIndex((prev) => prev - 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSelectOption = (optionId: OptionId) => {
-    clearPendingAdvance();
-    const nextAnswers: Record<string, OptionId> = {
-      ...answers,
-      [currentQuestion.id]: optionId,
-    };
-    setAnswers(nextAnswers);
-
-    advanceTimerRef.current = window.setTimeout(() => {
-      advanceTimerRef.current = null;
-      if (isLastQuestion) {
-        finishQuest(nextAnswers);
-      } else {
-        setStep((prev) => Math.min(prev + 1, total - 1));
-      }
-    }, AUTO_ADVANCE_MS);
+  const handleSetFactCertainty = (factId: string, value: number) => {
+    setFacts((prev) => ({
+      ...prev,
+      [factId]: value,
+    }));
   };
 
   const handleNext = () => {
-    clearPendingAdvance();
-    if (!selectedOption) return;
-    if (isLastQuestion) {
-      finishQuest(answers);
+    if (isLastStage) {
+      navigate('/inference', { state: { facts } });
       return;
     }
-    setStep((prev) => Math.min(prev + 1, total - 1));
+    setStageIndex((prev) => Math.min(prev + 1, totalStages - 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col items-center px-4 pt-16 pb-10 sm:px-6">
-      <div className="w-full max-w-2xl flex flex-col gap-6">
+      <div className="w-full max-w-3xl flex flex-col gap-5">
         <QuestProgressBar
-          current={step + 1}
-          total={total}
+          current={stageIndex + 1}
+          total={totalStages}
           onBack={handleBack}
-          backLabel={step === 0 ? t('quest.home') : t('quest.back')}
+          backLabel={stageIndex === 0 ? t('quest.home') : t('quest.back')}
         />
 
-        <div className="border-4 border-ink bg-sprite-bg px-4 py-3 flex items-center justify-center gap-4">
-          <img
-            src={kennelyIdleGif}
-            alt={t('quest.spriteAlt')}
-            className="size-20 sm:size-24 object-contain [image-rendering:pixelated]"
-          />
-        </div>
-
-        <section
-          aria-labelledby="quest-prompt"
-          className="border-4 border-ink bg-surface p-5 sm:p-6 space-y-5"
-        >
-          <div className="space-y-2">
-            <p className="font-mono text-xs uppercase tracking-wider text-sage-text">
-              {t(currentQuestion.categoryKey as never)}
-            </p>
-            <h1
-              id="quest-prompt"
-              className="font-mono text-lg sm:text-xl font-bold leading-snug text-ink"
-            >
-              {t(currentQuestion.promptKey as never)}
-            </h1>
+        {/* Stage header banner */}
+        <section className="border-4 border-ink bg-surface p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+          <div className="shrink-0 border-4 border-ink bg-sprite-bg p-2">
+            <img
+              src={kennelyIdleGif}
+              alt={t('quest.spriteAlt')}
+              className="size-16 sm:size-20 object-contain [image-rendering:pixelated]"
+            />
           </div>
+          <div className="flex-1 text-center sm:text-left space-y-1.5">
+            <p className="font-mono text-xs uppercase tracking-widest text-sage-text">
+              {currentStage.code} ·{' '}
+              {t('quest.activeInStage', {
+                active: activeInStage,
+                total: currentStage.factIds.length,
+              })}
+            </p>
+            <h1 className="font-pixel text-lg sm:text-2xl text-gold leading-snug">
+              {currentStage.title}
+            </h1>
+            <p className="font-mono text-sm text-ink">
+              {t(`kb.stages.${currentStage.code}` as never)}
+            </p>
+          </div>
+        </section>
 
-          <div
-            role="radiogroup"
-            aria-labelledby="quest-prompt"
-            className="flex flex-col gap-3"
-          >
-            {currentQuestion.options.map((option) => {
-              const isSelected = selectedOption === option.id;
+        {/* Stage base facts list with MYCIN certainty selector */}
+        <section className="border-4 border-ink bg-surface p-4 sm:p-5 space-y-4">
+          <p className="font-mono text-xs text-muted-foreground">
+            {t('quest.selectHint')}
+          </p>
+
+          <div className="flex flex-col gap-3">
+            {currentStage.factIds.map((factId) => {
+              const fact = BASE_FACT_MAP[factId];
+              const currentValue = facts[factId] ?? 0;
+              const isActive = currentValue > 0;
+
               return (
-                <button
-                  key={option.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={isSelected}
-                  onClick={() => handleSelectOption(option.id)}
+                <div
+                  key={factId}
                   className={cn(
-                    'w-full text-left border-2 p-3 sm:p-4 flex items-start gap-3 sm:gap-4 cursor-pointer transition-all outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
-                    isSelected
-                      ? 'bg-gold text-ink-on-gold border-ink shadow-[4px_4px_0_var(--color-badge-dark)] -translate-x-0.5 -translate-y-0.5'
-                      : 'bg-surface-alt text-ink border-ink hover:border-gold hover:bg-surface-alt/90 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_var(--color-badge-dark)]'
+                    'border-2 p-3.5 sm:p-4 space-y-3 transition-colors',
+                    isActive
+                      ? 'border-gold bg-surface-alt'
+                      : 'border-ink/60 bg-canvas/60'
                   )}
                 >
-                  <span
-                    className={cn(
-                      'shrink-0 size-7 sm:size-8 border-2 flex items-center justify-center font-pixel text-xs',
-                      isSelected
-                        ? 'bg-ink-on-gold text-gold border-ink-on-gold'
-                        : 'bg-canvas text-gold border-ink'
-                    )}
+                  <div className="flex items-start gap-3">
+                    <span
+                      className={cn(
+                        'shrink-0 border-2 px-2 py-0.5 font-pixel text-[10px] tabular-nums',
+                        isActive
+                          ? 'bg-gold text-ink-on-gold border-ink'
+                          : 'bg-badge-dark text-sage-text border-ink/60'
+                      )}
+                    >
+                      {fact.id}
+                    </span>
+                    <p
+                      id={`fact-label-${fact.id}`}
+                      className="font-mono text-sm sm:text-base leading-snug text-ink"
+                    >
+                      {t(`kb.facts.${fact.id}` as never)}
+                    </p>
+                  </div>
+
+                  <div
+                    role="radiogroup"
+                    aria-labelledby={`fact-label-${fact.id}`}
+                    className="grid grid-cols-2 sm:grid-cols-4 gap-2"
                   >
-                    {option.id}
-                  </span>
-                  <span className="font-mono text-sm sm:text-base leading-snug pt-0.5">
-                    {t(option.labelKey as never)}
-                  </span>
-                </button>
+                    {MYCIN_CERTAINTY_LEVELS.map(({ value, key }) => {
+                      const selected = currentValue === value;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          onClick={() => handleSetFactCertainty(factId, value)}
+                          className={cn(
+                            'border-2 px-2.5 py-2 font-mono text-xs cursor-pointer transition-all flex items-center justify-between gap-2 outline-none focus-visible:ring-2 focus-visible:ring-gold',
+                            selected && value > 0
+                              ? 'bg-gold text-ink-on-gold border-ink font-bold shadow-[3px_3px_0_var(--color-badge-dark)] -translate-x-0.5 -translate-y-0.5'
+                              : selected
+                                ? 'bg-surface text-ink border-ink font-bold'
+                                : 'bg-surface/60 text-muted-foreground border-ink/40 hover:border-ink hover:text-ink'
+                          )}
+                        >
+                          <span>{t(`quest.certainty.${key}`)}</span>
+                          <span className="font-pixel text-[9px] tabular-nums opacity-80">
+                            {Math.round(value * 100)}%
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               );
             })}
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t-2 border-ink/20">
-            <span className="font-mono text-xs text-muted-foreground">
-              {t('quest.selectHint')}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t-2 border-ink/20">
+            <span className="font-mono text-xs text-sage-text">
+              {t('quest.kbBadge')}
             </span>
 
             <Button
               type="button"
-              disabled={!selectedOption}
               onClick={handleNext}
-              className="cursor-pointer bg-gold text-ink-on-gold font-pixel text-xs hover:bg-gold/90 disabled:opacity-40"
+              className="cursor-pointer bg-gold text-ink-on-gold font-pixel text-xs hover:bg-gold/90"
             >
-              {isLastQuestion ? t('quest.finish') : t('quest.next')}
+              {isLastStage ? t('quest.finish') : t('quest.next')}
               <ArrowRight className="size-3.5" aria-hidden="true" />
             </Button>
           </div>
         </section>
-
-        <p className="font-mono text-xs text-center text-muted-foreground">
-          {t('quest.stubNotice')}
-        </p>
       </div>
     </main>
   );

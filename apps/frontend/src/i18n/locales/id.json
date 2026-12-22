@@ -8,16 +8,22 @@
   },
   "quest": {
     "title": "Misi Kennely",
-    "placeholder": "Pertanyaan misi akan muncul di sini.",
     "back": "Kembali",
     "home": "Beranda",
-    "progressLabel": "Progres misi",
-    "stepCounter": "Q {{current}} / {{total}}",
-    "spriteAlt": "Kennely sedang memikirkan pilihan karier berikutnya",
-    "stubNotice": "Alur draf: memakai pertanyaan sementara dan evaluator stub sebelum aturan pakar final dibuat.",
-    "next": "Pertanyaan Berikutnya",
-    "finish": "Lihat Hasil",
-    "selectHint": "Pilih opsi A–E untuk melanjutkan"
+    "progressLabel": "Progres tahap misi",
+    "stepCounter": "TAHAP {{current}} / {{total}}",
+    "spriteAlt": "Kennely mengeksplorasi pernyataan karier",
+    "kbBadge": "3-Level Forward Chaining · MYCIN CF · 45 Fakta",
+    "next": "Tahap Berikutnya",
+    "finish": "Jalankan Inferensi",
+    "selectHint": "Nilai seberapa sesuai tiap pernyataan (kosong dianggap Tidak)",
+    "activeInStage": "{{active}} / {{total}} aktif di tahap ini",
+    "certainty": {
+      "none": "Tidak",
+      "low": "Cukup",
+      "medium": "Sesuai",
+      "high": "Sangat"
+    }
   },
   "inference": {
     "eyebrow": ">> MESIN PAKAR OWLYAN <<",
@@ -26,233 +32,169 @@
     "spriteAlt": "Kennely sedang menjalankan mesin inferensi karier",
     "progressLabel": "Progres mesin inferensi",
     "logs": {
-      "horizon": "Rentang usia Owlyan: 500+ THN",
-      "scoring": "IQ Bijak Muda vs Rutinitas: 97 / {{answered}}",
-      "matching": "Mencocokkan {{forms}} form karier Owlyan",
-      "rendering": "Menyiapkan kartu karier Kennely..."
+      "facts": "Fakta dasar aktif: {{active}} / {{total}} terisi",
+      "level1": "Forward chaining Level 1: {{count}} / 24 bakat diturunkan",
+      "level2": "Spesialisasi Level 2: {{count}} / 16 jalur diturunkan",
+      "level3": "Pemeringkatan MYCIN Level 3: {{count}} / 20 karier dinilai"
     },
-    "footerNote": "Diproses langsung di browser. Tanpa perlu akun."
+    "footerNote": "3-Level Forward Chaining + Certainty Factor MYCIN. Diproses langsung di browser."
   },
   "result": {
     "readyBadge": "HASIL SIAP!",
     "retake": "Ulangi",
     "eyebrow": "Kamu adalah...",
-    "formBadge": "FORM #{{number}} dari {{total}} form",
+    "formBadge": "KARIER #{{number}} dari {{total}}",
     "statsTitle": "ATRIBUT",
     "whyTitle": "MENGAPA KARIER INI?",
-    "roleLabel": "PERAN KERJA",
-    "matchLabel": "SKOR COCOK",
-    "focusLabel": "FOKUS UTAMA",
-    "runnerUpsTitle": "FORM ALTERNATIF",
-    "previewBanner": "Mode pratinjau / stub — aturan sistem pakar asli belum dipasang.",
-    "switchPreviewLabel": "PRATINJAU FORM",
+    "domainLabel": "DOMAIN",
+    "matchLabel": "SKOR CF MYCIN",
+    "archetypeLabel": "ARKETIPE",
+    "runnerUpsTitle": "KARIER ALTERNATIF",
+    "fallbackNotice": "Kecocokan bukti parsial: tidak ada satu rantai AND ketat yang semua syaratnya terpenuhi penuh, sehingga skor menampilkan bukti terdekat.",
+    "noChainFallback": "Dicocokkan berdasarkan keselarasan atribut terdekat dari 45 fakta dasar.",
+    "previewBadge": "LIHAT ALTERNATIF",
+    "backToMyResult": "Hasil Saya",
+    "savePng": "SIMPAN GAMBAR PNG",
+    "exportingPng": "MEMBUAT PNG...",
+    "savedPng": "PNG TERSIMPAN!",
+    "exportFooterCta": "APA KARIERMU?",
     "missingTitle": "Belum Ada Hasil",
-    "missingDescription": "Selesaikan misi untuk mencocokkan Kennely dengan form karier.",
+    "missingDescription": "Selesaikan misi 10 tahap untuk mencocokkan Kennely dengan karier terbaiknya.",
     "startQuest": "Mulai Misi",
-    "matchSuffix": "{{value}}% cocok"
+    "matchSuffix": "{{value}}% CF",
+    "levelTag": "L{{level}} · {{code}} ({{cf}}%)"
   },
   "axes": {
-    "axis1": "Logika",
-    "axis2": "Kreativitas",
-    "axis3": "Rasa Ingin Tahu",
-    "axis4": "Ketelitian",
-    "axis5": "Empati",
-    "axis6": "Keterampilan"
+    "tech": "Teknologi & Logika",
+    "analytics": "Data & Keuangan",
+    "design": "Desain & Ruang",
+    "people": "Manusia & Sehat",
+    "strategy": "Bisnis",
+    "governance": "Hukum & Struktur"
   },
-  "questions": {
-    "q1": {
-      "category": "ASAL · DRAF 01",
-      "prompt": "Aku meninggalkan kanopi hutan yang tenang. Keterampilan mana yang paling seru untuk dicoba dulu?",
-      "options": {
-        "A": "Membangun mesin pintar dan sistem kode berbasis mantra",
-        "B": "Meracik ramuan dan menguji hipotesis di laboratorium tenang",
-        "C": "Melacak petunjuk dan memecahkan misteri di kota",
-        "D": "Melukis mural dan menggambar dunia dari imajinasi",
-        "E": "Memasak hidangan hangat yang menyatukan semua orang"
-      }
+  "kb": {
+    "stages": {
+      "STAGE-01": "Eksplorasi Minat Utama",
+      "STAGE-02": "Minat Sosial & Infrastruktur",
+      "STAGE-03": "Minat Media, Nilai & Lingkungan",
+      "STAGE-04": "Pola Pikir Spasial & Logis",
+      "STAGE-05": "Analisis & Argumentasi",
+      "STAGE-06": "Estetika & Evaluasi Sistem",
+      "STAGE-07": "Bekal Teknis & Empati",
+      "STAGE-08": "Eksekusi Lapangan & Komunikasi",
+      "STAGE-09": "Ritme Kerja & Metodologi",
+      "STAGE-10": "Lingkungan, Risiko & Nilai Hidup"
     },
-    "q2": {
-      "category": "KEBIASAAN · DRAF 02",
-      "prompt": "Saat masalah sulit diselesaikan, apa insting pertamaku?",
-      "options": {
-        "A": "Memecahnya menjadi langkah kecil dan men-debug satu per satu",
-        "B": "Menjalankan eksperimen terkontrol untuk menemukan penyebabnya",
-        "C": "Mengumpulkan detail kecil yang terlewat oleh orang lain",
-        "D": "Mundur sejenak dan mencari sudut pandang baru yang segar",
-        "E": "Menyesuaikan bahan dan mencicipi rasanya sepanjang proses"
-      }
+    "facts": {
+      "F01": "Tertarik mengamati tata letak bangunan, interior, dan estetika ruang kota.",
+      "F02": "Suka menelusuri arus keluar-masuk uang, laporan laba rugi, dan efisiensi biaya.",
+      "F03": "Tertarik membongkar cara kerja aplikasi, sistem digital, dan otomasi data.",
+      "F04": "Penasaran dengan alasan di balik perilaku, emosi, dan motivasi manusia.",
+      "F05": "Suka membedah aturan, pasal hukum, keadilan, dan kebijakan publik.",
+      "F06": "Tertarik pada cara kerja proyek infrastruktur fisik seperti jembatan, gedung, dan jalan.",
+      "F07": "Suka merancang strategi produk, tren pasar, dan cara menarik perhatian konsumen.",
+      "F08": "Peduli pada isu kesehatan masyarakat, gizi, pencegahan penyakit, dan kualitas hidup.",
+      "F09": "Senang merangkai cerita, narasi visual, video, atau pesan komunikasi massa.",
+      "F10": "Tertarik pada pergerakan investasi, pasar modal, dan valuasi nilai bisnis.",
+      "F11": "Suka mempelajari bagaimana manusia berinteraksi dengan layar dan antarmuka digital.",
+      "F12": "Tertarik pada konsep bangunan hijau (green building) dan tata kota ramah lingkungan.",
+      "F13": "Mudah membayangkan objek 2D menjadi bentuk ruang 3D di dalam kepala.",
+      "F14": "Sangat teliti menemukan selisih angka kecil atau kesalahan detail dalam dokumen.",
+      "F15": "Suka memecahkan teka-teki logika, pola matematis, dan algoritma bertahap.",
+      "F16": "Cepat menangkap perasaan orang lain hanya dari nada bicara atau ekspresi wajah.",
+      "F17": "Mampu menyusun argumen terstruktur untuk membela atau menguji suatu pendapat.",
+      "F18": "Terbiasa menghitung beban, ukuran presisi, dan keseimbangan fisik suatu konstruksi.",
+      "F19": "Mampu melihat peluang usaha dari masalah yang sering dikeluhkan orang sekitar.",
+      "F20": "Terbiasa membaca data statistik atau grafik untuk menarik kesimpulan objektif.",
+      "F21": "Peka terhadap kombinasi warna, tipografi, proporsi visual, dan keindahan bentuk.",
+      "F22": "Mampu menyederhanakan informasi rumit menjadi bahasa yang mudah dipahami awam.",
+      "F23": "Cermat menganalisis sebab-akibat suatu gejala atau masalah yang bersifat sistemik.",
+      "F24": "Kritis dalam memeriksa kepatuhan suatu prosedur terhadap standar baku yang berlaku.",
+      "F25": "Pernah mencoba membuat sketsa denah, model 3D (SketchUp/CAD), atau maket.",
+      "F26": "Nyaman mengolah tabel angka besar, rumus spreadsheet, atau pembukuan dasar.",
+      "F27": "Pernah menulis kode program, kueri basis data, atau skrip otomasi sederhana.",
+      "F28": "Sering menjadi tempat curhat dan penengah saat teman mengalami konflik.",
+      "F29": "Suka membaca dokumen formal, kontrak, atau menyusun ringkasan peraturan.",
+      "F30": "Tidak masalah bekerja di lapangan terbuka yang dinamis dan penuh aktivitas fisik.",
+      "F31": "Percaya diri melakukan presentasi, negosiasi, atau meyakinkan audiens.",
+      "F32": "Suka membuat karya kreatif seperti desain grafis, foto, video, atau artikel.",
+      "F33": "Terbiasa menyusun jadwal kerja, membagi tugas tim, dan memantau tenggat waktu.",
+      "F34": "Suka melakukan riset mendalam, wawancara responden, atau observasi lapangan.",
+      "F35": "Nyaman bekerja dengan standar akurasi tinggi di mana kesalahan kecil berdampak besar.",
+      "F36": "Suka bereksperimen dengan cara baru tanpa terpaku pada satu metode lama.",
+      "F37": "Lebih menyukai lingkungan kerja terstruktur dengan aturan dan alur kerja yang jelas.",
+      "F38": "Lebih menyukai ruang kerja kreatif yang fleksibel dan bebas berekspresi.",
+      "F39": "Siap memikul tanggung jawab besar terkait keselamatan fisik atau legalitas proyek.",
+      "F40": "Berani mengambil risiko terukur demi pertumbuhan dan inovasi cepat.",
+      "F41": "Ingin hasil kerja yang wujud fisiknya bisa dilihat dan dipakai masyarakat luas.",
+      "F42": "Ingin pekerjaan yang berdampak langsung pada kesehatan atau kesejahteraan sosial.",
+      "F43": "Mengutamakan integritas, transparansi data, dan kepatuhan etika profesi.",
+      "F44": "Tertarik membangun karier global atau remote di ekosistem digital modern.",
+      "F45": "Siap menempuh ujian sertifikasi profesi lanjutan (seperti CPA, STRA, Advokat, dll.)."
     },
-    "q3": {
-      "category": "PERLENGKAPAN · DRAF 03",
-      "prompt": "Aku hanya boleh membawa satu barang di tas untuk perjalanan. Mana yang kupilih?",
-      "options": {
-        "A": "Keyboard mekanik berukir rune",
-        "B": "Mikroskop saku dan botol kaca",
-        "C": "Kaca pembesar kuningan dan buku catatan lapangan",
-        "D": "Kotak pena tinta warna-warni dan buku sketsa",
-        "E": "Pisau koki andalan dan kaleng rempah"
-      }
+    "rules": {
+      "IF01": "Kepekaan estetika ruang & visualisasi 3D",
+      "IF02": "Pemahaman beban fisik & rekayasa konstruksi",
+      "IF03": "Kemampuan eksekusi desain & komposisi visual",
+      "IF04": "Ketelitian tinggi terhadap detail & kepatuhan standar",
+      "IF05": "Kecakapan mengolah laporan keuangan & anggaran",
+      "IF06": "Pemahaman arus modal, aset, dan valuasi bisnis",
+      "IF07": "Pola pikir algoritmik & pemecahan masalah sistem",
+      "IF08": "Kemampuan membaca pola statistik & kuantitatif",
+      "IF09": "Kepekaan merancang antarmuka manusia-komputer",
+      "IF10": "Kepekaan psikologis & empati interpersonal",
+      "IF11": "Kemampuan mendengar aktif & resolusi konflik",
+      "IF12": "Penalaran normatif & penyusunan argumen hukum",
+      "IF13": "Kecermatan menelaah kontrak & kepatuhan regulasi",
+      "IF14": "Kejelian membaca kebutuhan pasar & peluang produk",
+      "IF15": "Kemampuan komunikasi persuasif & negosiasi",
+      "IF16": "Analisis faktor risiko & pola masalah kesehatan",
+      "IF17": "Kemampuan menerjemahkan isu kesehatan bagi awam",
+      "IF18": "Kemampuan menyusun narasi & pesan komunikasi",
+      "IF19": "Kemampuan menggali wawasan dari data & responden",
+      "IF20": "Kemampuan mengoordinasi tim & mengawal target",
+      "IF21": "Kesiapan memimpin eksekusi teknis di lapangan",
+      "IF22": "Kenyamanan bekerja dalam sistem akurasi & SOP ketat",
+      "IF23": "Adaptabilitas tinggi terhadap ekosistem kerja digital",
+      "IF24": "Komitmen etika profesi & jalur sertifikasi resmi",
+      "SF01": "Siap merancang bangunan & tata ruang berkelanjutan",
+      "SF02": "Perpaduan estetika ruang & rekayasa fisik skala besar",
+      "SF03": "Pengendalian struktur & manajemen proyek lapangan",
+      "SF04": "Kesiapan penuh di bidang pemeriksaan & kepatuhan finansial",
+      "SF05": "Analisis valuasi, anggaran, & strategi pendanaan bisnis",
+      "SF06": "Pengembangan arsitektur perangkat lunak modern",
+      "SF07": "Pemodelan data kuantitatif & penggalian insight bisnis",
+      "SF08": "Perancangan pengalaman pengguna berbasis riset perilaku",
+      "SF09": "Pengembangan talenta, budaya kerja, & manajemen SDM",
+      "SF10": "Perancangan kontrak, mitigasi risiko hukum, & litigasi",
+      "SF11": "Perumusan regulasi, advokasi sosial, & tata kelola publik",
+      "SF12": "Eksekusi strategi produk & ekspansi pasar berbasis target",
+      "SF13": "Analisis pola penyakit & intervensi kesehatan populasi",
+      "SF14": "Edukasi gizi, perubahan perilaku sehat, & kampanye publik",
+      "SF15": "Penyutradaraan visual, merek, & produksi konten media",
+      "SF16": "Investigasi fakta berbasis data & pelaporan mendalam"
     },
-    "q4": {
-      "category": "RUANG KERJA · DRAF 04",
-      "prompt": "Di mana aku merasa paling betah bekerja berjam-jam?",
-      "options": {
-        "A": "Dua monitor menyala dengan terminal rapi di malam hari",
-        "B": "Rak rapi berisi instrumen dan catatan riset",
-        "C": "Papan pin yang menghubungkan peta, kronologi, dan bukti",
-        "D": "Meja terang yang dipenuhi warna dan lembar tekstur",
-        "E": "Dapur ramai dengan aroma rempah dan roti hangat"
-      }
-    },
-    "q5": {
-      "category": "APRESIASI · DRAF 05",
-      "prompt": "Pujian mana yang membuat buluku mengembang bangga?",
-      "options": {
-        "A": "\"Langsung jalan—dan cepat banget!\"",
-        "B": "\"Temuanmu mengubah cara kita memahami hal ini!\"",
-        "C": "\"Tidak ada orang lain yang sadar petunjuk tersembunyi itu!\"",
-        "D": "\"Karya ini terasa hidup dan sulit dilupakan.\"",
-        "E": "\"Itu makanan terenak yang pernah kucoba tahun ini.\""
-      }
-    },
-    "q6": {
-      "category": "KOLABORASI · DRAF 06",
-      "prompt": "Bagaimana aku lebih suka bekerja dalam tim petualang?",
-      "options": {
-        "A": "Merancang sistem yang membuat semua orang tetap bergerak",
-        "B": "Menganalisis data dan membagikan temuan yang jelas",
-        "C": "Mengintai lebih dulu untuk mendeteksi jebakan dan celah",
-        "D": "Membentuk tampilan, cerita, dan suasana misi",
-        "E": "Menjaga tim tetap kenyang, bersemangat, dan tersenyum"
-      }
-    },
-    "q7": {
-      "category": "BELAJAR · DRAF 07",
-      "prompt": "Bagaimana caraku paling cepat menguasai keahlian baru?",
-      "options": {
-        "A": "Membuat prototipe kecil dan mengutak-atik sampai paham",
-        "B": "Membaca makalah riset dan memverifikasi setiap klaim",
-        "C": "Mempelajari kasus nyata dan melacak letak kesalahannya",
-        "D": "Meramu inspirasi hingga menemukan gaya sendiri",
-        "E": "Latihan langsung dan iterasi dari rasa serta umpan balik"
-      }
-    },
-    "q8": {
-      "category": "TANTANGAN · DRAF 08",
-      "prompt": "Kerumitan seperti apa yang diam-diam kunikmati untuk diurai?",
-      "options": {
-        "A": "Bug rumit yang hanya muncul di tengah malam",
-        "B": "Anomali yang mematahkan rumus biasanya",
-        "C": "Ruangan terkunci dengan kesaksian yang saling bertentangan",
-        "D": "Kanvas kosong yang menunggu konsep berani",
-        "E": "Menyeimbangkan rasa rumit menjelang jam makan malam"
-      }
-    },
-    "q9": {
-      "category": "RITME · DRAF 09",
-      "prompt": "Ritme kerja seperti apa yang membuatku tetap bersemangat?",
-      "options": {
-        "A": "Sprint fokus mendalam untuk merilis pencapaian nyata",
-        "B": "Pengamatan dan pencatatan yang stabil dan sistematis",
-        "C": "Pengejaran cepat dari satu petunjuk ke petunjuk berikutnya",
-        "D": "Gelombang eksplorasi kreatif lalu penyempurnaan detail",
-        "E": "Persiapan ramai menuju momen penyajian yang meriah"
-      }
-    },
-    "q10": {
-      "category": "RASA INGIN TAHU · DRAF 10",
-      "prompt": "Aku menemukan menara misterius di hutan. Apa yang kuperiksa pertama?",
-      "options": {
-        "A": "Mekanisme kunci roda gigi pada pintunya",
-        "B": "Kristal bercahaya yang berdengung di dinding batu",
-        "C": "Jejak kaki dan goresan di sekitar pintu masuk",
-        "D": "Ukiran relief dan permadani tua di dalamnya",
-        "E": "Perapian dan gudang bahan makanan di lantai dasar"
-      }
-    },
-    "q11": {
-      "category": "WARISAN · DRAF 11",
-      "prompt": "Suatu hari nanti, untuk apa aku ingin dikenang warga kota?",
-      "options": {
-        "A": "Menciptakan alat yang memudahkan kehidupan semua orang",
-        "B": "Membuka rahasia alam semesta",
-        "C": "Menghadirkan kejelasan dan kebenaran pada kasus sulit",
-        "D": "Menciptakan seni yang memantik imajinasi tanpa batas",
-        "E": "Menjalankan kedai legendaris yang dicintai semua orang"
-      }
-    },
-    "q12": {
-      "category": "AKHIR · DRAF 12",
-      "prompt": "Siap mencap formulir serikat? Janji akhir mana yang paling cocok?",
-      "options": {
-        "A": "Terus membangun sistem yang lebih bersih dan cerdas",
-        "B": "Terus mengajukan pertanyaan tajam hingga fakta bersinar",
-        "C": "Tak pernah berhenti memeriksa detail di balik permukaan",
-        "D": "Terus mengubah ide menjadi karya yang hidup dan ekspresif",
-        "E": "Terus meracik kehangatan yang bisa dinikmati bersama"
-      }
-    }
-  },
-  "careers": {
-    "dev": {
-      "title": "DEV KEN",
-      "role": "Arsitek Sistem",
-      "focus": "Arsitektur & Logika",
-      "spriteAlt": "Sprite Dev Ken",
-      "reasons": [
-        "Pilihanmu cenderung pada pemecahan masalah terstruktur, prototipe, dan membangun alat yang andal.",
-        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
-      ]
-    },
-    "lab": {
-      "title": "LAB KEN",
-      "role": "Peneliti Lapangan",
-      "focus": "Eksperimen & Teori",
-      "spriteAlt": "Sprite Lab Ken",
-      "reasons": [
-        "Pilihanmu mengarah pada eksperimen cermat, pengukuran, dan mencari tahu cara kerja sesuatu.",
-        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
-      ]
-    },
-    "sleuth": {
-      "title": "SLEUTH KEN",
-      "role": "Detektif Pola",
-      "focus": "Observasi & Kebenaran",
-      "spriteAlt": "Sprite Sleuth Ken",
-      "reasons": [
-        "Pilihanmu menonjolkan ketajaman observasi, pelacakan petunjuk, dan menguak detail tersembunyi.",
-        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
-      ]
-    },
-    "artist": {
-      "title": "ARTIST KEN",
-      "role": "Kreator Visual",
-      "focus": "Ekspresi & Desain",
-      "spriteAlt": "Sprite Artist Ken",
-      "reasons": [
-        "Pilihanmu condong pada cerita visual, orisinalitas, dan karya yang ekspresif.",
-        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
-      ]
-    },
-    "chef": {
-      "title": "CHEF KEN",
-      "role": "Perajin Kuliner",
-      "focus": "Keramahan & Keterampilan",
-      "spriteAlt": "Sprite Chef Ken",
-      "reasons": [
-        "Pilihanmu berfokus pada keterampilan langsung, keseimbangan rasa, dan menyatukan orang-orang.",
-        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
-      ]
-    },
-    "sage": {
-      "title": "SAGE KEN",
-      "role": "Pemandu Seimbang",
-      "focus": "Kebijaksanaan & Harmoni",
-      "spriteAlt": "Sprite Sage Ken",
-      "reasons": [
-        "Pilihanmu seimbang di banyak jalur, cocok dengan peran pemandu hutan yang serba bisa.",
-        "Hasil ini dijalankan oleh evaluator stub sementara sebelum aturan sistem pakar final ditambahkan."
-      ]
+    "domains": {
+      "R-01": "Arsitektur",
+      "R-02": "Arsitektur & Tata Kota",
+      "R-03": "Teknik Sipil",
+      "R-04": "Akuntansi & Audit",
+      "R-05": "Keuangan & Bisnis",
+      "R-06": "Teknologi Informasi",
+      "R-07": "Data & Teknologi",
+      "R-08": "Desain & Teknologi",
+      "R-09": "Psikologi & SDM",
+      "R-10": "Psikologi & Konseling",
+      "R-11": "Hukum & Regulasi",
+      "R-12": "Hukum & Kebijakan",
+      "R-13": "Bisnis & Manajemen",
+      "R-14": "Bisnis & Pemasaran",
+      "R-15": "Kesehatan Masyarakat",
+      "R-16": "Kesehatan & Nutrisi",
+      "R-17": "Komunikasi & Media",
+      "R-18": "Komunikasi & Jurnalistik",
+      "R-19": "Hibrida Keuangan–IT",
+      "R-20": "Hibrida Hukum–IT"
     }
   }
 }

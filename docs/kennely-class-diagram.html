@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kennely Quest · UML Class Diagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML class · Kennely Quest</p>
+    <h1>Kennely Quest relational class diagram</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="kennely-class-diagram-title kennely-class-diagram-desc">
+        <title id="kennely-class-diagram-title">Kennely Quest relational class diagram</title>
+        <desc id="kennely-class-diagram-desc">UML class diagram showing StubEvaluator and planned RuleEngineEvaluator realizing QuestEvaluator, QuestSession depending on QuestEvaluator and aggregating QuestQuestion, QuestQuestion composed of QuestOption, and QuestEvaluator producing EvaluationResult.</desc>
+        <defs>
+          <marker id="uml-triangle" markerWidth="16" markerHeight="12" refX="15" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon points="0 0, 16 6, 0 12" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+          </marker>
+          <marker id="uml-diamond-filled" markerWidth="18" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon points="0 5, 9 0, 18 5, 9 10" fill="#2d3142"/>
+          </marker>
+          <marker id="uml-diamond-hollow" markerWidth="18" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <polygon points="0 5, 9 0, 18 5, 9 10" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+          </marker>
+          <marker id="uml-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0,0 L9,4 L0,8" fill="none" stroke="#4f5d75" stroke-width="1"/>
+          </marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Relationships (drawn before boxes) -->
+        <!-- 1. StubEvaluator realizes QuestEvaluator -->
+        <line x1="460" y1="220" x2="460" y2="140" stroke="#bf4520" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#uml-triangle)"/>
+        <!-- 2. RuleEngineEvaluator realizes QuestEvaluator -->
+        <line x1="740" y1="220" x2="740" y2="140" stroke="#bf4520" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#uml-triangle)"/>
+        <!-- 3. QuestSession depends on QuestEvaluator -->
+        <line x1="320" y1="92" x2="420" y2="92" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#uml-open)"/>
+        <!-- 4. QuestSession aggregates QuestQuestion (hollow diamond at owner) -->
+        <line x1="148" y1="180" x2="148" y2="404" stroke="#4f5d75" stroke-width="1" marker-start="url(#uml-diamond-hollow)"/>
+        <!-- 5. QuestQuestion composed of QuestOption (filled diamond at owner) -->
+        <line x1="260" y1="452" x2="360" y2="452" stroke="#4f5d75" stroke-width="1" marker-start="url(#uml-diamond-filled)"/>
+        <!-- 6. QuestEvaluator associates EvaluationResult (clean center corridor x=600) -->
+        <path d="M 600,140 V 444 Q 600,452 608,452 H 640" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#uml-open)"/>
+
+        <!-- Relationship labels & multiplicities (opaque mask, 6-10px gap from stroke) -->
+        <rect x="352" y="72" width="36" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="370" y="81" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">USES</text>
+
+        <!-- Aggregation multiplicities (QuestSession 1 -> 1..* QuestQuestion) -->
+        <rect x="156" y="204" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="164" y="213" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="156" y="380" width="28" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="170" y="389" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">1..*</text>
+
+        <!-- Composition multiplicities (QuestQuestion 1 -> 5 QuestOption) -->
+        <rect x="284" y="432" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="292" y="441" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="332" y="432" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="340" y="441" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">5</text>
+
+        <!-- Association multiplicities (QuestEvaluator 1 -> 0..* EvaluationResult) -->
+        <rect x="608" y="152" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="616" y="161" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">1</text>
+        <rect x="608" y="432" width="28" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="622" y="441" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">0..*</text>
+
+        <!-- Class 1: QuestSession -->
+        <rect x="40" y="40" width="280" height="140" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line x1="40" y1="76" x2="320" y2="76" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <line x1="40" y1="124" x2="320" y2="124" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="180" y="62" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">QuestSession</text>
+        <text x="56" y="96" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ step: number</text>
+        <text x="56" y="114" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ answers: Record&lt;id, OptionId&gt;</text>
+        <text x="56" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ selectOption(id, opt): void</text>
+        <text x="56" y="162" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ submit(): EvaluationResult</text>
+
+        <!-- Class 2: QuestEvaluator (interface, focal coral) -->
+        <rect x="420" y="40" width="360" height="100" rx="6" fill="rgba(191,69,32,0.04)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="420" y="40" width="360" height="40" rx="6" fill="rgba(191,69,32,0.10)"/>
+        <rect x="420" y="72" width="360" height="8" fill="rgba(191,69,32,0.10)"/>
+        <line x1="420" y1="80" x2="780" y2="80" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
+        <text x="600" y="56" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">&laquo;interface&raquo;</text>
+        <text x="600" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">QuestEvaluator</text>
+        <text x="436" y="100" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ evaluate(answers: AnswerMap): Result</text>
+        <text x="436" y="120" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ preview(id: CareerFormId): Result</text>
+
+        <!-- Class 3: StubEvaluator (current prototype) -->
+        <rect x="360" y="220" width="200" height="124" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line x1="360" y1="256" x2="560" y2="256" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <line x1="360" y1="304" x2="560" y2="304" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="460" y="242" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">StubEvaluator</text>
+        <text x="376" y="276" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- profiles: StubProfileMap</text>
+        <text x="376" y="294" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- optionMap: OptionMap</text>
+        <text x="376" y="326" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ evaluate(answers): Result</text>
+
+        <!-- Class 4: RuleEngineEvaluator (planned production engine) -->
+        <rect x="640" y="220" width="240" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line x1="640" y1="260" x2="880" y2="260" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <line x1="640" y1="308" x2="880" y2="308" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="760" y="236" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">&laquo;planned&raquo;</text>
+        <text x="760" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">RuleEngineEvaluator</text>
+        <text x="656" y="280" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- rules: CareerRule[]</text>
+        <text x="656" y="298" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">- factWeights: TraitMap</text>
+        <text x="656" y="330" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ evaluate(answers): Result</text>
+
+        <!-- Class 5: QuestQuestion -->
+        <rect x="40" y="404" width="220" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line x1="40" y1="440" x2="260" y2="440" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="150" y="426" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">QuestQuestion</text>
+        <text x="56" y="460" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ id: string</text>
+        <text x="56" y="478" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ categoryKey: string</text>
+        <text x="56" y="496" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ promptKey: string</text>
+        <text x="56" y="514" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ options: QuestOption[]</text>
+
+        <!-- Class 6: QuestOption -->
+        <rect x="360" y="404" width="200" height="88" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line x1="360" y1="440" x2="560" y2="440" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="460" y="426" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">QuestOption</text>
+        <text x="376" y="460" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ id: OptionId</text>
+        <text x="376" y="478" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ labelKey: string</text>
+
+        <!-- Class 7: EvaluationResult -->
+        <rect x="640" y="404" width="240" height="140" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <line x1="640" y1="440" x2="880" y2="440" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="760" y="426" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">EvaluationResult</text>
+        <text x="656" y="460" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ careerId: CareerFormId</text>
+        <text x="656" y="478" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ formNumber: number</text>
+        <text x="656" y="496" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ confidence: number</text>
+        <text x="656" y="514" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ stats: StatsProfile</text>
+        <text x="656" y="532" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace">+ runnerUps: RunnerUp[]</text>
+
+        <!-- Legend: complete UML class relationship vocabulary -->
+        <line x1="40" y1="592" x2="920" y2="592" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="612" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · RELATIONSHIPS</text>
+
+        <line x1="40" y1="632" x2="68" y2="632" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-triangle)"/>
+        <text x="76" y="636" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Inheritance</text>
+
+        <line x1="184" y1="632" x2="212" y2="632" stroke="#2d3142" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#uml-triangle)"/>
+        <text x="220" y="636" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Realization</text>
+
+        <line x1="328" y1="632" x2="356" y2="632" stroke="#2d3142" stroke-width="1" marker-start="url(#uml-diamond-filled)"/>
+        <text x="364" y="636" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Composition · owns</text>
+
+        <line x1="484" y1="632" x2="512" y2="632" stroke="#2d3142" stroke-width="1" marker-start="url(#uml-diamond-hollow)"/>
+        <text x="520" y="636" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Aggregation · has</text>
+
+        <line x1="636" y1="632" x2="664" y2="632" stroke="#4f5d75" stroke-width="1" marker-end="url(#uml-open)"/>
+        <text x="672" y="636" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Association</text>
+
+        <line x1="772" y1="632" x2="800" y2="632" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#uml-open)"/>
+        <text x="808" y="636" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Dependency · uses</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

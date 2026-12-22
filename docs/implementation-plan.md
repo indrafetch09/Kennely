@@ -1,6 +1,6 @@
 # Kennely Quest — Question Flow & Dynamic Result Plan
 
-> **Status:** Planning (Expert-system rules not yet authored)
+> **Status:** Phase 2 Prototype Implemented (`knowledge_base_career_quest.json` v3.0.0 — 10 stages, 45 facts, 60 rules, 3-Level Forward Chaining + MYCIN CF)
 > **Scope:** Build the Question Flow with a progress bar (`02`), define the shared evaluation contract, and build the Dynamic Result Screen (`04`) decoupled behind a pluggable evaluator so the real rules can be plugged in later without rewriting UI code.
 
 ---
@@ -22,13 +22,13 @@
 
 ## 2. Prototype Screen Scope
 
-| Prototype Screen                | Status / Scope      | Notes                                                                                                                                             |
-| ------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `01 - Start Screen`             | **Done**            | Implemented in `apps/frontend/src/pages/HomePage.tsx`.                                                                                            |
-| `02 - Question Flow`            | **Done**            | Implemented in `QuestPage.tsx` + `QuestProgressBar.tsx` (`Q 01 / 12`, progress bar, Back, `A–E` options).                                         |
-| `03 - Expert Inference`         | **Done**            | Implemented in `InferencePage.tsx` (`/inference`, live `%`, sequential `[OK]` / `[..]` logs, animated gold progress bar, Ken GIF slot, `?preview=1`). |
-| `04 / 04B–04E - Dynamic Result` | **Done**            | Implemented in `ResultPage.tsx` + `RadarChart.tsx` + `careers.ts` (`DEV`..`SAGE`, SVG radar, confidence %, reasoning, runner-ups, `?form=` mode). |
-| `05 - PNG Export`               | **Deferred**        | Future enhancement after result screen & rules are finalized.                                                                                     |
+| Prototype Screen                | Status / Scope | Notes                                                                                                                                                 |
+| ------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `01 - Start Screen`             | **Done**       | Implemented in `apps/frontend/src/pages/HomePage.tsx`.                                                                                                |
+| `02 - Question Flow`            | **Done**       | Implemented in `QuestPage.tsx` + `QuestProgressBar.tsx` (`Q 01 / 12`, progress bar, Back, `A–E` options).                                             |
+| `03 - Expert Inference`         | **Done**       | Implemented in `InferencePage.tsx` (`/inference`, live `%`, sequential `[OK]` / `[..]` logs, animated gold progress bar, Ken GIF slot, `?preview=1`). |
+| `04 / 04B–04E - Dynamic Result` | **Done**       | Implemented in `ResultPage.tsx` + `RadarChart.tsx` + `careers.ts` (`DEV`..`SAGE`, SVG radar, confidence %, reasoning, runner-ups, `?form=` mode).     |
+| `05 - PNG Export`               | **Done**       | Implemented in `exportResultPng.ts` + `ResultPage.tsx` (zero-dependency `1080×1350` HTML5 Canvas career card PNG download).                           |
 
 ---
 
@@ -157,15 +157,63 @@ Simulates rule-engine / server processing between the final question (`/quest`) 
 
 ---
 
-## 5. Future Rules Authoring Checklist (When Ready)
+## 5. Phase 2 Plan — Integrating `knowledge_base_career_quest.json` (v3.0.0)
 
-When you design the actual expert-system rules, only these pieces need to be filled in:
+> **Validation Status:** Verified structurally sound (0 broken references across all 10 stages, 45 base facts `F01..F45`, 24 Level-1 rules `L1-01..L1-24` → `IF01..IF24`, 16 Level-2 rules `L2-01..L2-16` → `SF01..SF16`, and 20 Level-3 career rules `R-01..R-20`).
 
-1. **Define the 6 radar axes** and exact labels (replacing `axis1..axis6`).
-2. **Author the question bank** (`Q1..Q12`, options `A–E`, and how each option affects traits/facts).
-3. **Author the production rules** (`IF <trait/fact conditions> THEN <career score + reasoning key>`).
-4. **Decide execution location:** Keep `evaluateQuest` pure in `@kennely-quest/shared` (client-side) or expose it via `apps/backend` (`POST /api/quest/evaluate`).
-5. **Add form sprites** to `apps/frontend/assets/char/` and update `src/data/careers.ts`.
+### 5.1 Inference Pipeline & MYCIN Math
+
+```mermaid
+flowchart LR
+    Stages["10 Stages (F01..F45)"] -->|"User CF Map (0..1)"| L1["Level 1 Rules (24 -> IF01..IF24)"]
+    L1 -->|"min(conds) * cf"| L2["Level 2 Rules (16 -> SF01..SF16)"]
+    L2 -->|"min(conds) * cf"| L3["Level 3 Rules (20 -> R-01..R-20)"]
+    L3 -->|"MYCIN Combine + Rank"| Result["ResultPage (Top Career + Trace + 6-Axis Radar)"]
+```
+
+- **Conjunction (`AND`):** `CF_evidence = min(CF(c1), CF(c2), ..., CF(ck))`
+- **Derived Fact CF:** `CF_derived = CF_evidence * CF_rule`
+- **MYCIN Combination (multiple supporting rules):** `CF_combine(a, b) = a + b * (1 - a)`
+- **Soft-Match Fallback:** If strict `min()` produces `0` fired Level-3 rules (e.g., when a user misses 1 of 7 prerequisite facts on rules like `R-04`), fall back to average condition satisfaction × `CF_rule` with `usedFallback: true` so every player still gets a valid result and trace.
+
+### 5.2 Open Decisions Before Implementation
+
+1. **Answer Input Type per Fact Statement:**
+   - **(Recommended)** MYCIN certainty scale per statement (`0.0 / 0.4 / 0.7 / 1.0` — 4-button strip per statement), or
+   - Binary checkbox (`0` or `1`) relying on soft-match fallback when strict `AND` misses a prerequisite.
+2. **Engine Execution Location:**
+   - Client-side in `@kennely-quest/shared` only (matches `"Processed locally in browser"`), or also expose `POST /api/quest/evaluate` in `apps/backend`.
+3. **Bilingual Translations (`en.json`):**
+   - Generate English translations for the 45 Indonesian statements, 10 stage subtitles, and L1/L2 descriptions (so `EN`/`ID` toggle covers everything), or keep KB copy Indonesian-only for now.
+4. **Stage 10 (`FINAL CASTLE`, 9 facts vs. 4 facts in Stages 1–9):**
+   - Keep as one 9-item stage (`STAGE 10 / 10`), or split Stage 10 into two sub-steps.
+
+### 5.3 Proposed Phase 2 File Changes
+
+- **`packages/shared/src/data/knowledge_base_career_quest.json` [NEW]:** Copy validated KB v3.0.0 into `@kennely-quest/shared` as the single source of truth.
+- **`packages/shared/src/quest.ts` [MODIFY]:**
+  - Add `KnowledgeBaseSchema`, `UserFactValues` (`Record<FactId, number>` in `[0, 1]`), `CareerGoalId` (`R-01..R-20`), `SpriteArchetype` (`dev | lab | sleuth | artist | chef | sage`), `FiredRuleTrace`, and 6 domain-derived radar axes (`tech`, `analytics`, `design`, `people`, `strategy`, `governance`).
+  - Extend `QuestEvaluationResult` with `careerTitle`, `careerEn`, `domain`, `characterArchetype`, `spriteId`, `usedFallback`, and `trace: { l1Fired, l2Fired, l3Fired }`.
+- **`packages/shared/src/evaluator.ts` [MODIFY]:**
+  - Replace `evaluateQuestStub` with the 3-level forward-chaining MYCIN engine `evaluateCareerQuest(userFacts)` (L1 → L2 → L3 + fallback + 6-axis radar aggregation + top runner-ups).
+  - Update `createPreviewResult(careerId)` to support all 20 goals (`R-01..R-20`) for `/result?form=R-06` previewing.
+- **`apps/frontend/src/pages/QuestPage.tsx` [MODIFY]:**
+  - Drive the flow from `stages10` (`STAGE-01..STAGE-10`, updating `QuestProgressBar` to `10` stages).
+  - Display stage code, title, subtitle, and each stage's `baseFacts` with the chosen certainty/checkbox input, preserving state across **Back** / **Next** and passing `{ facts }` to `/inference`.
+- **`apps/frontend/src/pages/InferencePage.tsx` [MODIFY]:**
+  - Evaluate `evaluateCareerQuest(state.facts)` and show real rule-firing telemetry (`active base facts / 45`, `L1 / 24`, `L2 / 16`, `L3 / 20`) in the sequential `[OK]` / `[..]` console.
+- **`apps/frontend/src/data/careers.ts` & `apps/frontend/src/pages/ResultPage.tsx` [MODIFY]:**
+  - Map all 20 careers (`R-01..R-20`) to the 6 existing Kennely SVG sprites (`programmer`, `scientist`, `detective`, `artist`, `chef`, `wizard`).
+  - Render `characterArchetype`, localized `careerTitle` / `careerEn`, `domain`, `FORM #XX of 20`, MYCIN CF `%`, 6-axis `RadarChart`, real fired-rule reasoning chain (`IF` + `SF` descriptions), and runner-up cards.
+- **`apps/frontend/src/i18n/locales/en.json` & `id.json` [MODIFY]:**
+  - Update radar axis labels, stage/inference strings, and (if approved) English translations for the 45 statements and L1/L2 descriptions.
+
+### 5.4 Phase 2 Verification Plan
+
+1. Validate `knowledge_base_career_quest.json` with `KnowledgeBaseSchema` (all 45 facts, 10 stages, 60 rules, zero broken references).
+2. Assert every career `R-01..R-20` is reachable as the #1 match when its prerequisite base facts are set to `1.0`.
+3. Assert exact MYCIN arithmetic (`min(conds) * cf_rule`, `CF_combine`) and fallback behavior on empty/low-signal input.
+4. Run `tsc --noEmit` (`packages/shared` + `apps/frontend`) and `vite build apps/frontend`, then manually step through `STAGE-01..STAGE-10` → `/inference` → `/result` in `EN` and `ID`.
 
 ---
 

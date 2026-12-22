@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Navigate,
@@ -7,41 +7,36 @@ import {
   useSearchParams,
 } from 'react-router';
 import {
-  CAREER_FORM_IDS,
   createPreviewResult,
-  evaluateQuest,
-  type OptionId,
+  evaluateCareerQuest,
   type QuestEvaluationResult,
+  type UserFactValues,
 } from '@kennely-quest/shared';
 // Replace with your dedicated Ken loading animation GIF when ready
 import kennelyInferenceGif from '../../assets/char/kennely-animated.gif';
 
 interface InferenceLocationState {
-  answers?: Record<string, OptionId>;
+  facts?: UserFactValues;
   result?: QuestEvaluationResult;
 }
 
 interface LogStage {
-  id: 'horizon' | 'scoring' | 'matching' | 'rendering';
+  id: 'facts' | 'level1' | 'level2' | 'level3';
   startAt: number;
   completeAt: number;
 }
 
 const LOG_STAGES: readonly LogStage[] = [
-  { id: 'horizon', startAt: 0, completeAt: 25 },
-  { id: 'scoring', startAt: 25, completeAt: 55 },
-  { id: 'matching', startAt: 55, completeAt: 80 },
-  { id: 'rendering', startAt: 80, completeAt: 100 },
+  { id: 'facts', startAt: 0, completeAt: 25 },
+  { id: 'level1', startAt: 25, completeAt: 55 },
+  { id: 'level2', startAt: 55, completeAt: 80 },
+  { id: 'level3', startAt: 80, completeAt: 100 },
 ];
 
 const ANIMATION_DURATION_MS = 2600;
 const REDUCED_DURATION_MS = 250;
 const COMPLETE_HOLD_MS = 280;
 
-/**
- * Staged progress curve (0..1 -> 0..100) with brief hesitations at rule-check
- * checkpoints so processing feels like real inference work.
- */
 function getStagedProgress(t: number): number {
   const clamped = Math.max(0, Math.min(1, t));
   if (clamped < 0.22) {
@@ -73,14 +68,20 @@ export default function InferencePage() {
 
   const state = (location.state as InferenceLocationState | null) ?? null;
   const isPreviewMode = searchParams.get('preview') === '1';
-  const hasInput = Boolean(state?.answers || state?.result || isPreviewMode);
+  const hasInput = Boolean(state?.facts || state?.result || isPreviewMode);
 
   const [progress, setProgress] = useState(0);
 
-  const answeredCount = state?.answers ? Object.keys(state.answers).length : 12;
+  // Compute synchronously for real telemetry in logs; still awaits Promise.all for async backend drop-in
+  const evaluatedResult = useMemo<QuestEvaluationResult | null>(() => {
+    if (!hasInput) return null;
+    if (state?.result) return state.result;
+    if (state?.facts) return evaluateCareerQuest(state.facts);
+    return createPreviewResult('R-06');
+  }, [hasInput, state]);
 
   useEffect(() => {
-    if (!hasInput) return;
+    if (!hasInput || !evaluatedResult) return;
 
     let cancelled = false;
     let rafId: number | null = null;
@@ -93,13 +94,8 @@ export default function InferencePage() {
       ? REDUCED_DURATION_MS
       : ANIMATION_DURATION_MS;
 
-    // Async-ready wrapper: swap with `fetch('/api/quest/evaluate', ...)` later
-    const evaluateAsync: Promise<QuestEvaluationResult> = Promise.resolve(
-      state?.result ??
-        (state?.answers
-          ? evaluateQuest(state.answers)
-          : createPreviewResult('dev'))
-    );
+    const evaluateAsync: Promise<QuestEvaluationResult> =
+      Promise.resolve(evaluatedResult);
 
     const animationDone = new Promise<void>((resolve) => {
       const startTime = performance.now();
@@ -137,21 +133,21 @@ export default function InferencePage() {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       if (holdTimer !== null) window.clearTimeout(holdTimer);
     };
-  }, [hasInput, isPreviewMode, navigate, state]);
+  }, [evaluatedResult, hasInput, isPreviewMode, navigate]);
 
-  if (!hasInput) {
+  if (!hasInput || !evaluatedResult) {
     return <Navigate to="/quest" replace />;
   }
+
+  const { trace } = evaluatedResult;
 
   return (
     <main className="min-h-dvh bg-background text-foreground flex flex-col items-center justify-center px-4 pt-16 pb-10 sm:px-6">
       <div className="w-full max-w-md flex flex-col items-center gap-6">
-        {/* Top eyebrow */}
         <p className="font-mono text-xs tracking-[0.2em] uppercase text-sage-text text-center">
           {t('inference.eyebrow')}
         </p>
 
-        {/* Ken animation card + Inference Engine status bar */}
         <section className="w-full border-4 border-ink bg-surface">
           <div className="bg-sprite-bg p-6 flex items-center justify-center min-h-[210px] sm:min-h-[240px]">
             <img
@@ -170,12 +166,10 @@ export default function InferencePage() {
           </div>
         </section>
 
-        {/* Headline */}
         <h1 className="font-pixel text-base sm:text-xl text-ink text-center leading-relaxed">
           {t('inference.headline')}
         </h1>
 
-        {/* Sequential inference log console */}
         <section
           aria-live="polite"
           className="w-full border-4 border-ink bg-surface p-4 sm:p-5 space-y-2.5 min-h-[132px]"
@@ -185,13 +179,22 @@ export default function InferencePage() {
             const isDone = progress >= stage.completeAt;
 
             const message =
-              stage.id === 'scoring'
-                ? t('inference.logs.scoring', { answered: answeredCount })
-                : stage.id === 'matching'
-                  ? t('inference.logs.matching', {
-                      forms: CAREER_FORM_IDS.length,
+              stage.id === 'facts'
+                ? t('inference.logs.facts', {
+                    active: trace.activeBaseFactCount,
+                    total: trace.totalBaseFacts,
+                  })
+                : stage.id === 'level1'
+                  ? t('inference.logs.level1', {
+                      count: trace.l1Fired.length,
                     })
-                  : t(`inference.logs.${stage.id}`);
+                  : stage.id === 'level2'
+                    ? t('inference.logs.level2', {
+                        count: trace.l2Fired.length,
+                      })
+                    : t('inference.logs.level3', {
+                        count: trace.l3Fired.length,
+                      });
 
             return (
               <p
@@ -213,7 +216,6 @@ export default function InferencePage() {
           })}
         </section>
 
-        {/* Animated progress bar */}
         <div
           role="progressbar"
           aria-label={t('inference.progressLabel')}
@@ -236,7 +238,6 @@ export default function InferencePage() {
           </div>
         </div>
 
-        {/* Footer note */}
         <p className="font-mono text-xs text-sage-text text-center max-w-xs leading-relaxed">
           {t('inference.footerNote')}
         </p>

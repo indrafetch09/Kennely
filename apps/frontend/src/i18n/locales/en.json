@@ -8,16 +8,22 @@
   },
   "quest": {
     "title": "Kennely Quest",
-    "placeholder": "Quest questions will go here.",
     "back": "Back",
     "home": "Home",
-    "progressLabel": "Quest progress",
-    "stepCounter": "Q {{current}} / {{total}}",
-    "spriteAlt": "Kennely thinking about the next career choice",
-    "stubNotice": "Draft flow: using placeholder questions and stub evaluator until expert rules are finalized.",
-    "next": "Next Question",
-    "finish": "See Result",
-    "selectHint": "Pick an option A–E to continue"
+    "progressLabel": "Quest stage progress",
+    "stepCounter": "STAGE {{current}} / {{total}}",
+    "spriteAlt": "Kennely exploring career statements",
+    "kbBadge": "3-Level Forward Chaining · MYCIN CF · 45 Facts",
+    "next": "Next Stage",
+    "finish": "Run Inference",
+    "selectHint": "Rate how much each statement fits you (unselected defaults to No)",
+    "activeInStage": "{{active}} / {{total}} active in this stage",
+    "certainty": {
+      "none": "No",
+      "low": "Somewhat",
+      "medium": "Yes",
+      "high": "Very"
+    }
   },
   "inference": {
     "eyebrow": ">> OWLYAN PRODIGY ENGINE <<",
@@ -26,233 +32,169 @@
     "spriteAlt": "Kennely running the career inference engine",
     "progressLabel": "Inference engine progress",
     "logs": {
-      "horizon": "Owlyan lifespan horizon: 500+ YRS",
-      "scoring": "Prodigy Sage IQ vs Routine: 97 / {{answered}}",
-      "matching": "Matched {{forms}} Owlyan career forms",
-      "rendering": "Rendering Kennely career card..."
+      "facts": "Active base facts: {{active}} / {{total}} asserted",
+      "level1": "Level 1 forward chaining: {{count}} / 24 talents derived",
+      "level2": "Level 2 specialization: {{count}} / 16 paths derived",
+      "level3": "Level 3 MYCIN ranking: {{count}} / 20 careers scored"
     },
-    "footerNote": "Processed locally in browser. Zero account required."
+    "footerNote": "3-Level Forward Chaining + MYCIN Certainty Factor. Processed locally in browser."
   },
   "result": {
     "readyBadge": "RESULT READY!",
     "retake": "Retake",
     "eyebrow": "You are...",
-    "formBadge": "FORM #{{number}} of {{total}} forms",
+    "formBadge": "CAREER #{{number}} of {{total}}",
     "statsTitle": "ATTRIBUTES",
     "whyTitle": "WHY THIS CAREER?",
-    "roleLabel": "JOB ROLE",
-    "matchLabel": "MATCH SCORE",
-    "focusLabel": "CORE FOCUS",
-    "runnerUpsTitle": "RUNNER-UP FORMS",
-    "previewBanner": "Preview / stub mode — real expert-system rules are not wired in yet.",
-    "switchPreviewLabel": "PREVIEW FORM",
+    "domainLabel": "DOMAIN",
+    "matchLabel": "MYCIN CF SCORE",
+    "archetypeLabel": "ARCHETYPE",
+    "runnerUpsTitle": "RUNNER-UP CAREERS",
+    "fallbackNotice": "Partial-evidence match: no single strict AND chain had all prerequisites active, so scores reflect closest partial evidence.",
+    "noChainFallback": "Matched via closest overall trait alignment across the 45 base facts.",
+    "previewBadge": "RUNNER-UP VIEW",
+    "backToMyResult": "My Result",
+    "savePng": "SAVE PNG IMAGE",
+    "exportingPng": "RENDERING PNG...",
+    "savedPng": "PNG SAVED!",
+    "exportFooterCta": "WHAT CAREER ARE YOU?",
     "missingTitle": "No Result Yet",
-    "missingDescription": "Complete the quest to match Kennely with a career form.",
+    "missingDescription": "Complete the 10-stage quest to match Kennely with a career goal.",
     "startQuest": "Start the Quest",
-    "matchSuffix": "{{value}}% match"
+    "matchSuffix": "{{value}}% CF",
+    "levelTag": "L{{level}} · {{code}} ({{cf}}%)"
   },
   "axes": {
-    "axis1": "Logic",
-    "axis2": "Creativity",
-    "axis3": "Curiosity",
-    "axis4": "Precision",
-    "axis5": "Empathy",
-    "axis6": "Craft"
+    "tech": "Tech & Logic",
+    "analytics": "Data & Finance",
+    "design": "Design & Space",
+    "people": "People & Health",
+    "strategy": "Business",
+    "governance": "Field & Law"
   },
-  "questions": {
-    "q1": {
-      "category": "ORIGIN · PLACEHOLDER 01",
-      "prompt": "I left the quiet forest canopy behind. Which craft sounds most exciting to explore first?",
-      "options": {
-        "A": "Building clever machines and spell-driven code systems",
-        "B": "Mixing potions and testing hypotheses in a quiet lab",
-        "C": "Tracking clues and solving mysteries around town",
-        "D": "Painting murals and sketching worlds from imagination",
-        "E": "Cooking warm feasts that bring everyone together"
-      }
+  "kb": {
+    "stages": {
+      "STAGE-01": "Core Interest Exploration",
+      "STAGE-02": "Social & Infrastructure Interests",
+      "STAGE-03": "Media, Value & Environment Interests",
+      "STAGE-04": "Spatial & Logical Thinking",
+      "STAGE-05": "Analysis & Argumentation",
+      "STAGE-06": "Aesthetics & Systems Evaluation",
+      "STAGE-07": "Technical Skills & Empathy",
+      "STAGE-08": "Field Execution & Communication",
+      "STAGE-09": "Work Rhythm & Methodology",
+      "STAGE-10": "Environment, Risk & Life Values"
     },
-    "q2": {
-      "category": "HABIT · PLACEHOLDER 02",
-      "prompt": "When a problem refuses to budge, what is my first instinct?",
-      "options": {
-        "A": "Break it into smaller steps and debug each piece",
-        "B": "Run controlled experiments to isolate the cause",
-        "C": "Gather tiny details others walked right past",
-        "D": "Step back and sketch a totally new angle",
-        "E": "Adjust the ingredients and taste-test along the way"
-      }
+    "facts": {
+      "F01": "Interested in observing building layouts, interiors, and urban spatial aesthetics.",
+      "F02": "Enjoy tracing cash flows, profit-and-loss statements, and cost efficiency.",
+      "F03": "Interested in taking apart how apps, digital systems, and data automation work.",
+      "F04": "Curious about the reasons behind human behavior, emotions, and motivation.",
+      "F05": "Enjoy dissecting rules, legal articles, justice, and public policy.",
+      "F06": "Interested in how physical infrastructure projects like bridges, buildings, and roads work.",
+      "F07": "Enjoy designing product strategy, spotting market trends, and attracting customers.",
+      "F08": "Care about public health issues, nutrition, disease prevention, and quality of life.",
+      "F09": "Enjoy crafting stories, visual narratives, video, or mass communication messages.",
+      "F10": "Interested in investment movements, capital markets, and business valuation.",
+      "F11": "Enjoy studying how humans interact with screens and digital interfaces.",
+      "F12": "Interested in green building concepts and eco-friendly urban planning.",
+      "F13": "Easily visualize 2D objects turning into 3D spaces in my head.",
+      "F14": "Very meticulous at spotting tiny numerical discrepancies or document errors.",
+      "F15": "Enjoy solving logic puzzles, mathematical patterns, and step-by-step algorithms.",
+      "F16": "Quick to sense how others feel from tone of voice or facial expressions.",
+      "F17": "Able to build structured arguments to defend or test a viewpoint.",
+      "F18": "Comfortable calculating loads, precise dimensions, and physical balance of structures.",
+      "F19": "Able to spot business opportunities from everyday problems people complain about.",
+      "F20": "Comfortable reading statistical data or charts to draw objective conclusions.",
+      "F21": "Sensitive to color combinations, typography, visual proportion, and form.",
+      "F22": "Able to simplify complex information into plain language anyone can grasp.",
+      "F23": "Careful when analyzing root causes and effects of systemic issues.",
+      "F24": "Critical when auditing whether a procedure complies with formal standards.",
+      "F25": "Have tried sketching floor plans, 3D models (SketchUp/CAD), or scale models.",
+      "F26": "Comfortable working with large numeric tables, spreadsheet formulas, or bookkeeping.",
+      "F27": "Have written program code, database queries, or simple automation scripts.",
+      "F28": "Often the person friends confide in and turn to as a mediator in conflicts.",
+      "F29": "Enjoy reading formal documents, contracts, or summarizing regulations.",
+      "F30": "Comfortable working outdoors on dynamic sites with active physical work.",
+      "F31": "Confident presenting, negotiating, or persuading an audience.",
+      "F32": "Enjoy producing creative works like graphic design, photography, video, or articles.",
+      "F33": "Used to building schedules, assigning team tasks, and tracking deadlines.",
+      "F34": "Enjoy doing deep research, respondent interviews, or field observation.",
+      "F35": "Comfortable working under high-accuracy standards where small mistakes matter.",
+      "F36": "Enjoy experimenting with new approaches instead of sticking to one old method.",
+      "F37": "Prefer a structured work environment with clear rules and workflows.",
+      "F38": "Prefer a flexible creative workspace with room for free expression.",
+      "F39": "Ready to carry heavy responsibility for physical safety or project legality.",
+      "F40": "Willing to take calculated risks for rapid growth and innovation.",
+      "F41": "Want tangible physical outcomes that the public can see and use.",
+      "F42": "Want work that directly improves public health or social well-being.",
+      "F43": "Prioritize integrity, data transparency, and professional ethics.",
+      "F44": "Interested in building a global or remote career in the modern digital ecosystem.",
+      "F45": "Ready to pursue advanced professional certifications (CPA, Architect license, Bar, etc.)."
     },
-    "q3": {
-      "category": "TOOLKIT · PLACEHOLDER 03",
-      "prompt": "I can pack only one item in my satchel for the journey. Which do I pick?",
-      "options": {
-        "A": "A rune-etched mechanical keyboard",
-        "B": "A pocket microscope and glass vials",
-        "C": "A brass magnifying glass and field notebook",
-        "D": "A box of vibrant ink pens and sketchbook",
-        "E": "A trusty chef knife and spice tin"
-      }
+    "rules": {
+      "IF01": "Spatial aesthetics & 3D visualization aptitude",
+      "IF02": "Physical load & structural engineering grasp",
+      "IF03": "Design execution & visual composition talent",
+      "IF04": "High attention to detail & standards compliance",
+      "IF05": "Financial reporting & budgeting proficiency",
+      "IF06": "Capital flow, asset, and business valuation insight",
+      "IF07": "Algorithmic thinking & systems problem-solving",
+      "IF08": "Statistical & quantitative pattern analysis",
+      "IF09": "Human-computer interface design sensitivity",
+      "IF10": "Psychological insight & interpersonal empathy",
+      "IF11": "Active listening & conflict resolution skill",
+      "IF12": "Normative reasoning & legal argumentation",
+      "IF13": "Contract review & regulatory compliance rigor",
+      "IF14": "Market needs & product opportunity awareness",
+      "IF15": "Persuasive communication & negotiation skill",
+      "IF16": "Health risk factor & systemic pattern analysis",
+      "IF17": "Translating health topics for public audiences",
+      "IF18": "Narrative crafting & media storytelling",
+      "IF19": "Extracting insight from data & field respondents",
+      "IF20": "Team coordination & target delivery leadership",
+      "IF21": "Readiness to lead technical field execution",
+      "IF22": "Comfort with high-accuracy SOP & formal governance",
+      "IF23": "High adaptability to digital innovation ecosystems",
+      "IF24": "Commitment to professional ethics & formal licensing",
+      "SF01": "Ready to design sustainable buildings & spatial environments",
+      "SF02": "Blend of spatial aesthetics & large-scale physical engineering",
+      "SF03": "Structural control & field construction project management",
+      "SF04": "Full readiness for financial auditing & compliance inspection",
+      "SF05": "Valuation, budgeting, & corporate funding strategy analysis",
+      "SF06": "Modern software architecture & systems engineering",
+      "SF07": "Quantitative data modeling & business insight extraction",
+      "SF08": "User experience design grounded in behavioral research",
+      "SF09": "Talent development, workplace culture, & HR management",
+      "SF10": "Contract drafting, legal risk mitigation, & corporate counsel",
+      "SF11": "Regulation design, social advocacy, & public governance",
+      "SF12": "Target-driven product strategy & market expansion",
+      "SF13": "Disease pattern analysis & population health intervention",
+      "SF14": "Nutrition education, healthy behavior change, & public campaigns",
+      "SF15": "Visual direction, branding, & creative media production",
+      "SF16": "Data-driven fact investigation & in-depth reporting"
     },
-    "q4": {
-      "category": "WORKSPACE · PLACEHOLDER 04",
-      "prompt": "Where do I feel most in my element for hours on end?",
-      "options": {
-        "A": "Dual monitors glowing with clean terminals at night",
-        "B": "Organized shelves of instruments and research logs",
-        "C": "A pinboard linking maps, timelines, and evidence",
-        "D": "A sunlit desk covered in colors and texture sheets",
-        "E": "A bustling kitchen smelling of herbs and bread"
-      }
-    },
-    "q5": {
-      "category": "REWARD · PLACEHOLDER 05",
-      "prompt": "Which compliment makes my feathers puff with pride?",
-      "options": {
-        "A": "\"It just works—and it's ridiculously fast!\"",
-        "B": "\"Your discovery changed how we understand this!\"",
-        "C": "\"Nobody else spotted that hidden clue!\"",
-        "D": "\"This piece feels alive and unforgettable.\"",
-        "E": "\"That was the best meal I've had all year.\""
-      }
-    },
-    "q6": {
-      "category": "COLLAB · PLACEHOLDER 06",
-      "prompt": "How do I prefer to work with a party of adventurers?",
-      "options": {
-        "A": "Architect the system that keeps everyone moving",
-        "B": "Analyze the data and share clear findings",
-        "C": "Scout ahead and spot traps or inconsistencies",
-        "D": "Shape the look, story, and mood of the quest",
-        "E": "Keep the camp fed, energized, and smiling"
-      }
-    },
-    "q7": {
-      "category": "LEARNING · PLACEHOLDER 07",
-      "prompt": "How do I pick up a brand-new skill fastest?",
-      "options": {
-        "A": "Build a tiny prototype and tinker until it clicks",
-        "B": "Read the research papers and verify every claim",
-        "C": "Study real cases and trace what went wrong",
-        "D": "Remix inspirations until I find my own style",
-        "E": "Practice hands-on and iterate by feel and feedback"
-      }
-    },
-    "q8": {
-      "category": "CHALLENGE · PLACEHOLDER 08",
-      "prompt": "Which kind of headache do I secretly enjoy untangling?",
-      "options": {
-        "A": "A gnarly bug that only appears at midnight",
-        "B": "An anomaly that breaks the usual formula",
-        "C": "A locked room with conflicting eyewitness notes",
-        "D": "A blank canvas waiting for a bold concept",
-        "E": "Balancing tricky flavors on a tight dinner clock"
-      }
-    },
-    "q9": {
-      "category": "PACE · PLACEHOLDER 09",
-      "prompt": "What rhythm keeps me energized all week?",
-      "options": {
-        "A": "Deep focus sprints shipping working milestones",
-        "B": "Steady, methodical observation and recording",
-        "C": "Alert chases from one lead straight to the next",
-        "D": "Waves of playful exploration and fine polish",
-        "E": "Lively prep leading up to a joyful reveal"
-      }
-    },
-    "q10": {
-      "category": "CURIOSITY · PLACEHOLDER 10",
-      "prompt": "I spot a mysterious tower in the woods. What do I inspect first?",
-      "options": {
-        "A": "The gearwork lock mechanism on the door",
-        "B": "The glowing crystals humming along the stones",
-        "C": "The footprints and scratches around the entrance",
-        "D": "The carved reliefs and faded tapestries inside",
-        "E": "The hearth and pantry stored on the ground floor"
-      }
-    },
-    "q11": {
-      "category": "LEGACY · PLACEHOLDER 11",
-      "prompt": "What should the town remember Kennely for someday?",
-      "options": {
-        "A": "Inventing tools that made life effortless",
-        "B": "Unlocking secrets of the natural world",
-        "C": "Bringing clarity and truth to tricky cases",
-        "D": "Creating art that sparked endless wonder",
-        "E": "Hosting the legendary tavern everyone loves"
-      }
-    },
-    "q12": {
-      "category": "FINALE · PLACEHOLDER 12",
-      "prompt": "Ready to stamp the guild form? Which final promise fits me best?",
-      "options": {
-        "A": "Keep building cleaner, smarter systems every day",
-        "B": "Keep asking sharper questions until facts shine",
-        "C": "Never stop checking the details beneath the surface",
-        "D": "Keep turning ideas into vivid, expressive work",
-        "E": "Keep crafting warmth and comfort people can share"
-      }
-    }
-  },
-  "careers": {
-    "dev": {
-      "title": "DEV KEN",
-      "role": "Systems Builder",
-      "focus": "Architecture & Logic",
-      "spriteAlt": "Dev Ken sprite",
-      "reasons": [
-        "Your choices favored structured problem-solving, prototyping, and building reliable tools.",
-        "This result is driven by the temporary stub evaluator until final expert-system rules are added."
-      ]
-    },
-    "lab": {
-      "title": "LAB KEN",
-      "role": "Field Researcher",
-      "focus": "Experiment & Theory",
-      "spriteAlt": "Lab Ken sprite",
-      "reasons": [
-        "Your choices leaned toward careful experimentation, measurement, and discovering how things work.",
-        "This result is driven by the temporary stub evaluator until final expert-system rules are added."
-      ]
-    },
-    "sleuth": {
-      "title": "SLEUTH KEN",
-      "role": "Pattern Detective",
-      "focus": "Observation & Truth",
-      "spriteAlt": "Sleuth Ken sprite",
-      "reasons": [
-        "Your choices highlighted sharp observation, tracing clues, and uncovering hidden details.",
-        "This result is driven by the temporary stub evaluator until final expert-system rules are added."
-      ]
-    },
-    "artist": {
-      "title": "ARTIST KEN",
-      "role": "Visual Creator",
-      "focus": "Expression & Design",
-      "spriteAlt": "Artist Ken sprite",
-      "reasons": [
-        "Your choices gravitated toward visual storytelling, originality, and expressive craft.",
-        "This result is driven by the temporary stub evaluator until final expert-system rules are added."
-      ]
-    },
-    "chef": {
-      "title": "CHEF KEN",
-      "role": "Culinary Artisan",
-      "focus": "Hospitality & Craft",
-      "spriteAlt": "Chef Ken sprite",
-      "reasons": [
-        "Your choices focused on hands-on craft, balancing flavor, and bringing people together.",
-        "This result is driven by the temporary stub evaluator until final expert-system rules are added."
-      ]
-    },
-    "sage": {
-      "title": "SAGE KEN",
-      "role": "Balanced Guide",
-      "focus": "Wisdom & Harmony",
-      "spriteAlt": "Sage Ken sprite",
-      "reasons": [
-        "Your choices stayed balanced across many paths, matching a versatile forest guide.",
-        "This result is driven by the temporary stub evaluator until final expert-system rules are added."
-      ]
+    "domains": {
+      "R-01": "Architecture",
+      "R-02": "Architecture & Urban Planning",
+      "R-03": "Civil Engineering",
+      "R-04": "Accounting & Audit",
+      "R-05": "Finance & Business",
+      "R-06": "Information Technology",
+      "R-07": "Data & Technology",
+      "R-08": "Design & Technology",
+      "R-09": "Psychology & HR",
+      "R-10": "Psychology & Counseling",
+      "R-11": "Law & Regulation",
+      "R-12": "Law & Public Policy",
+      "R-13": "Business & Management",
+      "R-14": "Business & Marketing",
+      "R-15": "Public Health",
+      "R-16": "Health & Nutrition",
+      "R-17": "Communication & Media",
+      "R-18": "Communication & Journalism",
+      "R-19": "Hybrid Finance–IT",
+      "R-20": "Hybrid Law–IT"
     }
   }
 }

@@ -1,73 +1,20 @@
-import type { CareerFormId } from '@kennely-quest/shared';
-import kennelyFallbackSprite from '../../assets/char/kennely.png';
-
-export interface CareerMetadata {
-  id: CareerFormId;
-  formNumber: number;
-  sprite: string;
-  titleKey: `careers.${CareerFormId}.title`;
-  roleKey: `careers.${CareerFormId}.role`;
-  focusKey: `careers.${CareerFormId}.focus`;
-  spriteAltKey: `careers.${CareerFormId}.spriteAlt`;
-}
+import type { SpriteArchetype } from '@kennely-quest/shared';
+import artistSprite from '../../assets/char/kennely_artist.svg';
+import chefSprite from '../../assets/char/kennely_chef.svg';
+import detectiveSprite from '../../assets/char/kennely_detective.svg';
+import programmerSprite from '../../assets/char/kennely_programmer.svg';
+import scientistSprite from '../../assets/char/kennely_scientist.svg';
+import wizardSprite from '../../assets/char/kennely_wizard.svg';
 
 /**
- * Central registry for career form visuals and i18n keys.
- * Swap `sprite` per form once form-specific sprites are added to `assets/char/`.
+ * Maps the 6 Kennely visual sprite archetypes to their SVG assets.
+ * All 20 KB career goals (`R-01..R-20`) resolve to one of these sprites via `result.spriteId`.
  */
-export const CAREER_REGISTRY: Record<CareerFormId, CareerMetadata> = {
-  dev: {
-    id: 'dev',
-    formNumber: 1,
-    sprite: kennelyFallbackSprite,
-    titleKey: 'careers.dev.title',
-    roleKey: 'careers.dev.role',
-    focusKey: 'careers.dev.focus',
-    spriteAltKey: 'careers.dev.spriteAlt',
-  },
-  lab: {
-    id: 'lab',
-    formNumber: 2,
-    sprite: kennelyFallbackSprite,
-    titleKey: 'careers.lab.title',
-    roleKey: 'careers.lab.role',
-    focusKey: 'careers.lab.focus',
-    spriteAltKey: 'careers.lab.spriteAlt',
-  },
-  sleuth: {
-    id: 'sleuth',
-    formNumber: 3,
-    sprite: kennelyFallbackSprite,
-    titleKey: 'careers.sleuth.title',
-    roleKey: 'careers.sleuth.role',
-    focusKey: 'careers.sleuth.focus',
-    spriteAltKey: 'careers.sleuth.spriteAlt',
-  },
-  artist: {
-    id: 'artist',
-    formNumber: 4,
-    sprite: kennelyFallbackSprite,
-    titleKey: 'careers.artist.title',
-    roleKey: 'careers.artist.role',
-    focusKey: 'careers.artist.focus',
-    spriteAltKey: 'careers.artist.spriteAlt',
-  },
-  chef: {
-    id: 'chef',
-    formNumber: 5,
-    sprite: kennelyFallbackSprite,
-    titleKey: 'careers.chef.title',
-    roleKey: 'careers.chef.role',
-    focusKey: 'careers.chef.focus',
-    spriteAltKey: 'careers.chef.spriteAlt',
-  },
-  sage: {
-    id: 'sage',
-    formNumber: 6,
-    sprite: kennelyFallbackSprite,
-    titleKey: 'careers.sage.title',
-    roleKey: 'careers.sage.role',
-    focusKey: 'careers.sage.focus',
-    spriteAltKey: 'careers.sage.spriteAlt',
-  },
+export const CAREER_SPRITES: Record<SpriteArchetype, string> = {
+  dev: programmerSprite,
+  lab: scientistSprite,
+  sleuth: detectiveSprite,
+  artist: artistSprite,
+  chef: chefSprite,
+  sage: wizardSprite,
 };
