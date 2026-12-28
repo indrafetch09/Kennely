@@ -127,8 +127,7 @@
 @layer components {
   .hover-card,
   [data-slot='card'],
-  [data-slot='button']:not([data-variant='ghost']):not([data-variant='link']),
-  [data-slot='input'] {
+  [data-slot='button']:not([data-variant='ghost']):not([data-variant='link']) {
     background: var(--hc-bg);
     border: 4px solid var(--hc-border);
     border-radius: var(--hc-radius);
@@ -151,8 +150,7 @@
   [data-slot='card']:focus-within,
   [data-slot='button']:not([data-variant='ghost']):not(
       [data-variant='link']
-    ):focus-visible,
-  [data-slot='input']:focus-visible {
+    ):focus-visible {
     border-color: var(--hc-primary);
     box-shadow: var(--hc-shadow-offset) var(--hc-shadow-offset) 0
       var(--hc-primary);
@@ -168,8 +166,7 @@
     [data-slot='card']:hover,
     [data-slot='button']:not([data-variant='ghost']):not(
         [data-variant='link']
-      ):hover,
-    [data-slot='input']:hover {
+      ):hover {
       border-color: var(--hc-primary);
       box-shadow: var(--hc-shadow-offset) var(--hc-shadow-offset) 0
         var(--hc-primary);
@@ -185,8 +182,7 @@
   [data-slot='card']:active,
   [data-slot='button']:not([data-variant='ghost']):not(
       [data-variant='link']
-    ):active,
-  [data-slot='input']:active {
+    ):active {
     box-shadow: 2px 2px 0 var(--hc-primary);
     transform: translate(0, 0);
   }
@@ -194,8 +190,9 @@
   @media (prefers-reduced-motion: reduce) {
     .hover-card,
     [data-slot='card'],
-    [data-slot='button']:not([data-variant='ghost']):not([data-variant='link']),
-    [data-slot='input'] {
+    [data-slot='button']:not([data-variant='ghost']):not(
+        [data-variant='link']
+      ) {
       transition: none;
     }
 
@@ -215,10 +212,7 @@
       ):focus-visible,
     [data-slot='button']:not([data-variant='ghost']):not(
         [data-variant='link']
-      ):active,
-    [data-slot='input']:hover,
-    [data-slot='input']:focus-visible,
-    [data-slot='input']:active {
+      ):active {
       transform: none;
     }
   }

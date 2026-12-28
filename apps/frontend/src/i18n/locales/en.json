@@ -1,9 +1,20 @@
 {
+  "welcome": {
+    "eyebrow": ">> CHAPTER 00 · FOREST GATE <<",
+    "speaker": "KENNELY",
+    "title": "Meet Kennely, Your Career Guide",
+    "dialogue": "\"Hoo-hoo! Another traveler wandering past the canopy? I'm Kennely, keeper of the Career Codex. Before I guide you toward your lifelong craft—what should I call you?\"",
+    "placeholder": "Enter your name...",
+    "cta": "Continue with Kennely",
+    "skip": "Skip without name"
+  },
   "home": {
-    "spriteAlt": "Kennely the Forest Mage Owl idle animation",
-    "spriteCaption": "This is Kennely",
-    "title": "What Career Fits Kennely?",
-    "description": "At his years to be prodigy forest sage, Ken is bored for guarding a forest. Pick his lifelong career.",
+    "spriteAlt": "Kennely the Forest Sage Owl idle animation",
+    "spriteCaption": "Kennely · Your Career Guide",
+    "title": "Find Your Lifelong Career",
+    "description": "Follow Kennely through 10 stages and 45 statements about your interests, mindset, and strengths to uncover the career path that fits you best.",
+    "greeting": "WELCOME, {{name}}",
+    "changeName": "Change name",
     "cta": "Start the Quest"
   },
   "quest": {
@@ -18,6 +29,7 @@
     "finish": "Run Inference",
     "selectHint": "Rate how much each statement fits you (unselected defaults to No)",
     "activeInStage": "{{active}} / {{total}} active in this stage",
+    "playerTag": "TRAVELER: {{name}}",
     "certainty": {
       "none": "No",
       "low": "Somewhat",
@@ -28,7 +40,8 @@
   "inference": {
     "eyebrow": ">> OWLYAN PRODIGY ENGINE <<",
     "engineLabel": "INFERENCE ENGINE",
-    "headline": "MATCHING KEN'S LIFELONG CRAFT...",
+    "headline": "KENNELY IS READING YOUR PATH...",
+    "headlineNamed": "KENNELY IS READING {{name}}'S PATH...",
     "spriteAlt": "Kennely running the career inference engine",
     "progressLabel": "Inference engine progress",
     "logs": {
@@ -42,7 +55,8 @@
   "result": {
     "readyBadge": "RESULT READY!",
     "retake": "Retake",
-    "eyebrow": "You are...",
+    "eyebrow": "YOUR CAREER MATCH",
+    "eyebrowNamed": "{{name}}'S CAREER MATCH",
     "formBadge": "CAREER #{{number}} of {{total}}",
     "statsTitle": "ATTRIBUTES",
     "whyTitle": "WHY THIS CAREER?",
@@ -57,7 +71,7 @@
     "savePng": "SAVE PNG IMAGE",
     "exportingPng": "RENDERING PNG...",
     "savedPng": "PNG SAVED!",
-    "exportFooterCta": "WHAT CAREER ARE YOU?",
+    "exportFooterCta": "FIND YOUR CAREER WITH KENNELY",
     "missingTitle": "No Result Yet",
     "missingDescription": "Complete the 10-stage quest to match Kennely with a career goal.",
     "startQuest": "Start the Quest",

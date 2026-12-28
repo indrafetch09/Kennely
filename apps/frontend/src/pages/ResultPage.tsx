@@ -16,6 +16,7 @@ import { exportResultToPng } from '@/lib/exportResultPng';
 
 interface ResultLocationState {
   result?: QuestEvaluationResult;
+  playerName?: string;
   isPreview?: boolean;
 }
 
@@ -30,6 +31,7 @@ export default function ResultPage() {
   const isIndonesian = i18n.language === 'id';
 
   const state = (location.state as ResultLocationState | null) ?? null;
+  const playerName = state?.playerName?.trim() || undefined;
   const queryFormRaw = searchParams.get('form');
   const parsedQueryForm = queryFormRaw
     ? CareerGoalIdSchema.safeParse(queryFormRaw)
@@ -74,6 +76,9 @@ export default function ResultPage() {
   const primaryTitle = isIndonesian ? result.careerTitle : result.careerEn;
   const secondaryTitle = isIndonesian ? result.careerEn : result.careerTitle;
   const localizedDomain = t(`kb.domains.${result.careerId}` as never);
+  const heroEyebrow = playerName
+    ? t('result.eyebrowNamed', { name: playerName })
+    : t('result.eyebrow');
 
   const handleExportPng = async () => {
     if (exportStatus === 'exporting') return;
@@ -94,9 +99,10 @@ export default function ResultPage() {
 
       await exportResultToPng({
         result,
+        playerName,
         isIndonesian,
         labels: {
-          eyebrow: t('result.eyebrow'),
+          eyebrow: heroEyebrow,
           formBadge: t('result.formBadge', {
             number: paddedFormNumber,
             total: result.totalForms,
@@ -161,7 +167,7 @@ export default function ResultPage() {
             variant="outline"
             className="cursor-pointer font-pixel text-xs"
           >
-            <Link to="/quest">
+            <Link to="/quest" state={playerName ? { playerName } : undefined}>
               <RotateCcw className="size-3.5" aria-hidden="true" />
               {t('result.retake')}
             </Link>
@@ -172,7 +178,7 @@ export default function ResultPage() {
         <section className="border-4 border-ink bg-surface p-5 sm:p-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-2.5">
             <span className="font-mono text-xs uppercase tracking-widest text-sage-text">
-              {t('result.eyebrow')} · {result.characterArchetype}
+              {heroEyebrow} · {result.characterArchetype}
             </span>
             <h1 className="font-pixel text-xl sm:text-2xl text-gold leading-snug">
               {primaryTitle}

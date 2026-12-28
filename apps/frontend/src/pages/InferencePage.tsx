@@ -18,6 +18,7 @@ import kennelyInferenceGif from '../../assets/char/kennely-animated.gif';
 interface InferenceLocationState {
   facts?: UserFactValues;
   result?: QuestEvaluationResult;
+  playerName?: string;
 }
 
 interface LogStage {
@@ -67,6 +68,7 @@ export default function InferencePage() {
   const [searchParams] = useSearchParams();
 
   const state = (location.state as InferenceLocationState | null) ?? null;
+  const playerName = state?.playerName?.trim() || undefined;
   const isPreviewMode = searchParams.get('preview') === '1';
   const hasInput = Boolean(state?.facts || state?.result || isPreviewMode);
 
@@ -122,7 +124,7 @@ export default function InferencePage() {
       holdTimer = window.setTimeout(() => {
         if (cancelled) return;
         navigate('/result', {
-          state: { result, isPreview: isPreviewMode },
+          state: { result, playerName, isPreview: isPreviewMode },
           replace: true,
         });
       }, COMPLETE_HOLD_MS);
@@ -133,7 +135,7 @@ export default function InferencePage() {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       if (holdTimer !== null) window.clearTimeout(holdTimer);
     };
-  }, [evaluatedResult, hasInput, isPreviewMode, navigate]);
+  }, [evaluatedResult, hasInput, isPreviewMode, navigate, playerName]);
 
   if (!hasInput || !evaluatedResult) {
     return <Navigate to="/quest" replace />;
@@ -167,7 +169,9 @@ export default function InferencePage() {
         </section>
 
         <h1 className="font-pixel text-base sm:text-xl text-ink text-center leading-relaxed">
-          {t('inference.headline')}
+          {playerName
+            ? t('inference.headlineNamed', { name: playerName.toUpperCase() })
+            : t('inference.headline')}
         </h1>
 
         <section

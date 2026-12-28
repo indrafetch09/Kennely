@@ -1,9 +1,20 @@
 {
+  "welcome": {
+    "eyebrow": ">> BAB 00 · GERBANG HUTAN <<",
+    "speaker": "KENNELY",
+    "title": "Kenali Kennely, Pemandu Kariermu",
+    "dialogue": "\"Hoo-hoo! Ada petualang baru melintas di gerbang hutan? Aku Kennely, penjaga Kodeks Karier. Sebelum kubantu menemukan karier seumur hidupmu—aku harus memanggilmu siapa?\"",
+    "placeholder": "Masukkan namamu...",
+    "cta": "Lanjut bersama Kennely",
+    "skip": "Lewati tanpa nama"
+  },
   "home": {
     "spriteAlt": "Animasi diam Kennely si Burung Hantu Penyihir Hutan",
-    "spriteCaption": "Ini Kennely",
-    "title": "Karier Apa yang Cocok untuk Kennely?",
-    "description": "Di usianya sebagai bijak hutan berbakat, Ken bosan hanya menjaga hutan. Pilih karier seumur hidupnya.",
+    "spriteCaption": "Kennely · Pemandu Kariermu",
+    "title": "Temukan Karier Seumur Hidupmu",
+    "description": "Ikuti Kennely melewati 10 tahap dan 45 pernyataan tentang minat, pola pikir, dan kekuatanmu untuk menemukan jalur karier yang paling cocok.",
+    "greeting": "SELAMAT DATANG, {{name}}",
+    "changeName": "Ganti nama",
     "cta": "Mulai Misi"
   },
   "quest": {
@@ -18,6 +29,7 @@
     "finish": "Jalankan Inferensi",
     "selectHint": "Nilai seberapa sesuai tiap pernyataan (kosong dianggap Tidak)",
     "activeInStage": "{{active}} / {{total}} aktif di tahap ini",
+    "playerTag": "PETUALANG: {{name}}",
     "certainty": {
       "none": "Tidak",
       "low": "Cukup",
@@ -28,7 +40,8 @@
   "inference": {
     "eyebrow": ">> MESIN PAKAR OWLYAN <<",
     "engineLabel": "MESIN INFERENSI",
-    "headline": "MENCOCOKKAN KARIER SEUMUR HIDUP KEN...",
+    "headline": "KENNELY MEMBACA JALUR KARIERMU...",
+    "headlineNamed": "KENNELY MEMBACA JALUR KARIER {{name}}...",
     "spriteAlt": "Kennely sedang menjalankan mesin inferensi karier",
     "progressLabel": "Progres mesin inferensi",
     "logs": {
@@ -42,7 +55,8 @@
   "result": {
     "readyBadge": "HASIL SIAP!",
     "retake": "Ulangi",
-    "eyebrow": "Kamu adalah...",
+    "eyebrow": "KARIER COCOK UNTUKMU",
+    "eyebrowNamed": "KARIER COCOK UNTUK {{name}}",
     "formBadge": "KARIER #{{number}} dari {{total}}",
     "statsTitle": "ATRIBUT",
     "whyTitle": "MENGAPA KARIER INI?",
@@ -57,7 +71,7 @@
     "savePng": "SIMPAN GAMBAR PNG",
     "exportingPng": "MEMBUAT PNG...",
     "savedPng": "PNG TERSIMPAN!",
-    "exportFooterCta": "APA KARIERMU?",
+    "exportFooterCta": "TEMUKAN KARIERMU BERSAMA KENNELY",
     "missingTitle": "Belum Ada Hasil",
     "missingDescription": "Selesaikan misi 10 tahap untuk mencocokkan Kennely dengan karier terbaiknya.",
     "startQuest": "Mulai Misi",

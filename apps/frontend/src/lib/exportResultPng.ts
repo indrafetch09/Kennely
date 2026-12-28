@@ -3,6 +3,7 @@ import { CAREER_SPRITES } from '@/data/careers';
 
 export interface ExportResultPngOptions {
   result: QuestEvaluationResult;
+  playerName?: string;
   isIndonesian: boolean;
   labels: {
     eyebrow: string;
@@ -252,6 +253,7 @@ function slugify(value: string): string {
  */
 export async function exportResultToPng({
   result,
+  playerName,
   isIndonesian,
   labels,
 }: ExportResultPngOptions): Promise<void> {
@@ -563,7 +565,8 @@ export async function exportResultToPng({
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   const titleSlug = slugify(result.careerEn);
-  link.download = `kennely-quest-${result.careerId.toLowerCase()}-${titleSlug}.png`;
+  const nameSlug = playerName ? `${slugify(playerName)}-` : '';
+  link.download = `kennely-quest-${nameSlug}${result.careerId.toLowerCase()}-${titleSlug}.png`;
   link.href = url;
   document.body.appendChild(link);
   link.click();

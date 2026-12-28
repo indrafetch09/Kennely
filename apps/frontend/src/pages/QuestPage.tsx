@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import {
   BASE_FACT_MAP,
@@ -13,9 +13,16 @@ import { QuestProgressBar } from '@/components/QuestProgressBar';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
+interface QuestLocationState {
+  playerName?: string;
+}
+
 export default function QuestPage() {
   const { t } = useTranslation();
+  const location = useLocation();
   const navigate = useNavigate();
+  const state = (location.state as QuestLocationState | null) ?? null;
+  const playerName = state?.playerName?.trim() || undefined;
   const [stageIndex, setStageIndex] = useState(0);
   const [facts, setFacts] = useState<UserFactValues>({});
 
@@ -30,7 +37,9 @@ export default function QuestPage() {
 
   const handleBack = () => {
     if (stageIndex === 0) {
-      navigate('/');
+      navigate('/home', {
+        state: playerName ? { playerName } : undefined,
+      });
       return;
     }
     setStageIndex((prev) => prev - 1);
@@ -46,7 +55,7 @@ export default function QuestPage() {
 
   const handleNext = () => {
     if (isLastStage) {
-      navigate('/inference', { state: { facts } });
+      navigate('/inference', { state: { facts, playerName } });
       return;
     }
     setStageIndex((prev) => Math.min(prev + 1, totalStages - 1));
@@ -79,6 +88,9 @@ export default function QuestPage() {
                 active: activeInStage,
                 total: currentStage.factIds.length,
               })}
+              {playerName
+                ? ` · ${t('quest.playerTag', { name: playerName })}`
+                : ''}
             </p>
             <h1 className="font-pixel text-lg sm:text-2xl text-gold leading-snug">
               {currentStage.title}
